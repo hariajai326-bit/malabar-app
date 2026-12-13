@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Malabar Barcode Printing System</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bwip-js@4.5.1/dist/bwip-js.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/01-main.css">
+    <script src="js/27-data-sync.js"></script>
+    <script src="js/01-head.js"></script>
+    <link rel="stylesheet" href="css/02-hm-styles.css">
+
+    <link rel="stylesheet" href="css/03-mts-summary-hide.css">
+    <link rel="stylesheet" href="css/04-removed-options.css">
+    <link rel="stylesheet" href="css/05-hide-hm-request-purity.css">
+    <link rel="stylesheet" href="css/06-pp-theme.css">
+    <link rel="stylesheet" href="css/07-topbar-layout.css">
+    <link rel="stylesheet" href="css/08-login-theme-look.css">
+</head>
+<body>
+
+    <div id="loginOverlay" class="login-overlay">
+      <svg class="lr-bgflowers" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="fg" d="M22 620 Q20.5 554.6 17.0 511 Q27.0 565.5 30 620Z"/><path class="fg" d="M51 620 Q57.6 560.6 73.0 521 Q61.4 570.5 59 620Z"/><path class="fg" d="M91 620 Q93.1 538.4 98.0 484 Q98.4 552.0 99 620Z"/><path class="fg" d="M127 620 Q121.9 527.6 110.0 466 Q129.6 543.0 135 620Z"/><path class="fg" d="M165 620 Q164.1 559.4 162.0 519 Q170.4 569.5 173 620Z"/><path class="fg" d="M215 620 Q210.5 561.2 200.0 522 Q218.0 571.0 223 620Z"/><path class="fg" d="M242 620 Q241.1 524.0 239.0 460 Q247.4 540.0 250 620Z"/><path class="fg" d="M279 620 Q280.8 503.0 285.0 425 Q286.2 522.5 287 620Z"/><path class="fg" d="M319 620 Q322.0 549.2 329.0 502 Q327.0 561.0 327 620Z"/><path class="fg" d="M355 620 Q357.1 522.2 362.0 457 Q362.4 538.5 363 620Z"/><path class="fg" d="M404 620 Q399.2 562.4 388.0 524 Q406.8 572.0 412 620Z"/><path class="fg" d="M431 620 Q438.2 523.4 455.0 459 Q441.8 539.5 439 620Z"/><path class="fg" d="M472 620 Q470.8 543.8 468.0 493 Q477.2 556.5 480 620Z"/><path class="fg" d="M510 620 Q503.1 524.6 487.0 461 Q511.4 540.5 518 620Z"/><path class="fg" d="M553 620 Q559.6 523.4 575.0 459 Q563.4 539.5 561 620Z"/><path class="fg" d="M587 620 Q589.1 558.2 594.0 517 Q594.4 568.5 595 620Z"/><path class="fg" d="M626 620 Q618.8 537.8 602.0 483 Q627.2 551.5 634 620Z"/><path class="fg" d="M660 620 Q651.9 522.8 633.0 458 Q660.6 539.0 668 620Z"/><path class="fg" d="M702 620 Q705.9 528.2 715.0 467 Q710.6 543.5 710 620Z"/><path class="fg" d="M747 620 Q744.0 506.6 737.0 431 Q751.0 525.5 755 620Z"/><path class="fg" d="M786 620 Q794.7 521.6 815.0 456 Q797.8 538.0 794 620Z"/><path class="fg" d="M824 620 Q820.7 538.4 813.0 484 Q827.8 552.0 832 620Z"/><path class="fg" d="M855 620 Q849.3 505.4 836.0 429 Q857.2 524.5 863 620Z"/><path class="fg" d="M893 620 Q894.8 560.0 899.0 520 Q900.2 570.0 901 620Z"/><path class="fg" d="M933 620 Q933.3 525.8 934.0 463 Q939.2 541.5 941 620Z"/><path class="fg" d="M972 620 Q971.4 510.2 970.0 437 Q977.6 528.5 980 620Z"/><path class="fs" d="M170 620 Q180.0 481.8 170 343.6"/><ellipse class="fp" cx="170.0" cy="311.3" rx="12.9" ry="19.0" transform="rotate(36 170.0 330.0)"/><ellipse class="fp" cx="170.0" cy="311.3" rx="12.9" ry="19.0" transform="rotate(108 170.0 330.0)"/><ellipse class="fp" cx="170.0" cy="311.3" rx="12.9" ry="19.0" transform="rotate(180 170.0 330.0)"/><ellipse class="fp" cx="170.0" cy="311.3" rx="12.9" ry="19.0" transform="rotate(252 170.0 330.0)"/><ellipse class="fp" cx="170.0" cy="311.3" rx="12.9" ry="19.0" transform="rotate(324 170.0 330.0)"/><circle class="fc" cx="170.0" cy="330.0" r="7.5"/><ellipse class="fp" cx="224.4" cy="357.1" rx="7.1" ry="10.5" transform="rotate(9 224.4 367.4)"/><ellipse class="fp" cx="224.4" cy="357.1" rx="7.1" ry="10.5" transform="rotate(81 224.4 367.4)"/><ellipse class="fp" cx="224.4" cy="357.1" rx="7.1" ry="10.5" transform="rotate(153 224.4 367.4)"/><ellipse class="fp" cx="224.4" cy="357.1" rx="7.1" ry="10.5" transform="rotate(225 224.4 367.4)"/><ellipse class="fp" cx="224.4" cy="357.1" rx="7.1" ry="10.5" transform="rotate(297 224.4 367.4)"/><circle class="fc" cx="224.4" cy="367.4" r="4.1"/><path class="fs" d="M310 620 Q310.0 428.4 310 236.8"/><ellipse class="fp" cx="310.0" cy="196.9" rx="16.0" ry="23.5" transform="rotate(15 310.0 220.0)"/><ellipse class="fp" cx="310.0" cy="196.9" rx="16.0" ry="23.5" transform="rotate(87 310.0 220.0)"/><ellipse class="fp" cx="310.0" cy="196.9" rx="16.0" ry="23.5" transform="rotate(159 310.0 220.0)"/><ellipse class="fp" cx="310.0" cy="196.9" rx="16.0" ry="23.5" transform="rotate(231 310.0 220.0)"/><ellipse class="fp" cx="310.0" cy="196.9" rx="16.0" ry="23.5" transform="rotate(303 310.0 220.0)"/><circle class="fc" cx="310.0" cy="220.0" r="9.2"/><ellipse class="fp" cx="377.2" cy="253.5" rx="8.8" ry="12.9" transform="rotate(65 377.2 266.2)"/><ellipse class="fp" cx="377.2" cy="253.5" rx="8.8" ry="12.9" transform="rotate(137 377.2 266.2)"/><ellipse class="fp" cx="377.2" cy="253.5" rx="8.8" ry="12.9" transform="rotate(209 377.2 266.2)"/><ellipse class="fp" cx="377.2" cy="253.5" rx="8.8" ry="12.9" transform="rotate(281 377.2 266.2)"/><ellipse class="fp" cx="377.2" cy="253.5" rx="8.8" ry="12.9" transform="rotate(353 377.2 266.2)"/><circle class="fc" cx="377.2" cy="266.2" r="5.1"/><path class="fs" d="M470 620 Q495.0 495.6 470 371.2"/><ellipse class="fp" cx="470.0" cy="344.6" rx="10.6" ry="15.7" transform="rotate(53 470.0 360.0)"/><ellipse class="fp" cx="470.0" cy="344.6" rx="10.6" ry="15.7" transform="rotate(125 470.0 360.0)"/><ellipse class="fp" cx="470.0" cy="344.6" rx="10.6" ry="15.7" transform="rotate(197 470.0 360.0)"/><ellipse class="fp" cx="470.0" cy="344.6" rx="10.6" ry="15.7" transform="rotate(269 470.0 360.0)"/><ellipse class="fp" cx="470.0" cy="344.6" rx="10.6" ry="15.7" transform="rotate(341 470.0 360.0)"/><circle class="fc" cx="470.0" cy="360.0" r="6.2"/><ellipse class="fp" cx="514.8" cy="382.3" rx="5.9" ry="8.6" transform="rotate(21 514.8 390.8)"/><ellipse class="fp" cx="514.8" cy="382.3" rx="5.9" ry="8.6" transform="rotate(93 514.8 390.8)"/><ellipse class="fp" cx="514.8" cy="382.3" rx="5.9" ry="8.6" transform="rotate(165 514.8 390.8)"/><ellipse class="fp" cx="514.8" cy="382.3" rx="5.9" ry="8.6" transform="rotate(237 514.8 390.8)"/><ellipse class="fp" cx="514.8" cy="382.3" rx="5.9" ry="8.6" transform="rotate(309 514.8 390.8)"/><circle class="fc" cx="514.8" cy="390.8" r="3.4"/><path class="fs" d="M640 620 Q655.0 444.2 640 268.4"/><ellipse class="fp" cx="640.0" cy="224.7" rx="17.5" ry="25.8" transform="rotate(43 640.0 250.0)"/><ellipse class="fp" cx="640.0" cy="224.7" rx="17.5" ry="25.8" transform="rotate(115 640.0 250.0)"/><ellipse class="fp" cx="640.0" cy="224.7" rx="17.5" ry="25.8" transform="rotate(187 640.0 250.0)"/><ellipse class="fp" cx="640.0" cy="224.7" rx="17.5" ry="25.8" transform="rotate(259 640.0 250.0)"/><ellipse class="fp" cx="640.0" cy="224.7" rx="17.5" ry="25.8" transform="rotate(331 640.0 250.0)"/><circle class="fc" cx="640.0" cy="250.0" r="10.1"/><ellipse class="fp" cx="713.6" cy="286.7" rx="9.6" ry="14.2" transform="rotate(19 713.6 300.6)"/><ellipse class="fp" cx="713.6" cy="286.7" rx="9.6" ry="14.2" transform="rotate(91 713.6 300.6)"/><ellipse class="fp" cx="713.6" cy="286.7" rx="9.6" ry="14.2" transform="rotate(163 713.6 300.6)"/><ellipse class="fp" cx="713.6" cy="286.7" rx="9.6" ry="14.2" transform="rotate(235 713.6 300.6)"/><ellipse class="fp" cx="713.6" cy="286.7" rx="9.6" ry="14.2" transform="rotate(307 713.6 300.6)"/><circle class="fc" cx="713.6" cy="300.6" r="5.6"/><path class="fs" d="M790 620 Q795.0 486.4 790 352.8"/><ellipse class="fp" cx="790.0" cy="322.4" rx="12.2" ry="17.9" transform="rotate(62 790.0 340.0)"/><ellipse class="fp" cx="790.0" cy="322.4" rx="12.2" ry="17.9" transform="rotate(134 790.0 340.0)"/><ellipse class="fp" cx="790.0" cy="322.4" rx="12.2" ry="17.9" transform="rotate(206 790.0 340.0)"/><ellipse class="fp" cx="790.0" cy="322.4" rx="12.2" ry="17.9" transform="rotate(278 790.0 340.0)"/><ellipse class="fp" cx="790.0" cy="322.4" rx="12.2" ry="17.9" transform="rotate(350 790.0 340.0)"/><circle class="fc" cx="790.0" cy="340.0" r="7.0"/><ellipse class="fp" cx="841.2" cy="365.5" rx="6.7" ry="9.9" transform="rotate(53 841.2 375.2)"/><ellipse class="fp" cx="841.2" cy="365.5" rx="6.7" ry="9.9" transform="rotate(125 841.2 375.2)"/><ellipse class="fp" cx="841.2" cy="365.5" rx="6.7" ry="9.9" transform="rotate(197 841.2 375.2)"/><ellipse class="fp" cx="841.2" cy="365.5" rx="6.7" ry="9.9" transform="rotate(269 841.2 375.2)"/><ellipse class="fp" cx="841.2" cy="365.5" rx="6.7" ry="9.9" transform="rotate(341 841.2 375.2)"/><circle class="fc" cx="841.2" cy="375.2" r="3.9"/><path class="fs" d="M900 620 Q930.0 417.6 900 215.2"/><ellipse class="fp" cx="900.0" cy="179.1" rx="14.4" ry="21.3" transform="rotate(5 900.0 200.0)"/><ellipse class="fp" cx="900.0" cy="179.1" rx="14.4" ry="21.3" transform="rotate(77 900.0 200.0)"/><ellipse class="fp" cx="900.0" cy="179.1" rx="14.4" ry="21.3" transform="rotate(149 900.0 200.0)"/><ellipse class="fp" cx="900.0" cy="179.1" rx="14.4" ry="21.3" transform="rotate(221 900.0 200.0)"/><ellipse class="fp" cx="900.0" cy="179.1" rx="14.4" ry="21.3" transform="rotate(293 900.0 200.0)"/><circle class="fc" cx="900.0" cy="200.0" r="8.4"/><ellipse class="fp" cx="960.8" cy="230.3" rx="7.9" ry="11.7" transform="rotate(9 960.8 241.8)"/><ellipse class="fp" cx="960.8" cy="230.3" rx="7.9" ry="11.7" transform="rotate(81 960.8 241.8)"/><ellipse class="fp" cx="960.8" cy="230.3" rx="7.9" ry="11.7" transform="rotate(153 960.8 241.8)"/><ellipse class="fp" cx="960.8" cy="230.3" rx="7.9" ry="11.7" transform="rotate(225 960.8 241.8)"/><ellipse class="fp" cx="960.8" cy="230.3" rx="7.9" ry="11.7" transform="rotate(297 960.8 241.8)"/><circle class="fc" cx="960.8" cy="241.8" r="4.6"/></svg>
+      <div class="lr-container">
+        <div class="lr-left">
+      <svg class="lr-watermark-top" viewBox="0 0 200 200" fill="#ffffff">
+        <circle cx="100" cy="65" r="24"/>
+        <circle cx="133" cy="89" r="24"/>
+        <circle cx="120" cy="128" r="24"/>
+        <circle cx="80" cy="128" r="24"/>
+        <circle cx="67" cy="89" r="24"/>
+      </svg>
+
+      <svg class="lr-watermark" viewBox="0 0 200 200" fill="#ffffff">
+        <ellipse cx="100" cy="58" rx="18" ry="38" transform="rotate(0 100 100)"/>
+        <ellipse cx="100" cy="58" rx="18" ry="38" transform="rotate(60 100 100)"/>
+        <ellipse cx="100" cy="58" rx="18" ry="38" transform="rotate(120 100 100)"/>
+        <ellipse cx="100" cy="58" rx="18" ry="38" transform="rotate(180 100 100)"/>
+        <ellipse cx="100" cy="58" rx="18" ry="38" transform="rotate(240 100 100)"/>
+        <ellipse cx="100" cy="58" rx="18" ry="38" transform="rotate(300 100 100)"/>
+        <circle cx="100" cy="100" r="16"/>
+      </svg>
+
+      <div class="lr-brand">
+        <div class="lr-logo">
+          <svg viewBox="0 0 24 24">
+            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="lr-panel-text">
+        <h2>Malabar Hallmarking System</h2>
+        <p>To stay connected with us please login with your personal info</p>
+        <button type="button" class="lr-outline-btn">SIGN IN</button>
+      </div>
+
+      <div class="lr-footer">
+        CREATOR HERE &nbsp;|&nbsp; DIRECTOR HERE
+      </div>
+    </div>
+
+        <div class="lr-right">
+          <svg class="lr-bloom" viewBox="0 0 200 200" fill="var(--primary-text)">
+        <ellipse cx="100" cy="58" rx="16" ry="36" transform="rotate(0 100 100)"/>
+        <ellipse cx="100" cy="58" rx="16" ry="36" transform="rotate(60 100 100)"/>
+        <ellipse cx="100" cy="58" rx="16" ry="36" transform="rotate(120 100 100)"/>
+        <ellipse cx="100" cy="58" rx="16" ry="36" transform="rotate(180 100 100)"/>
+        <ellipse cx="100" cy="58" rx="16" ry="36" transform="rotate(240 100 100)"/>
+        <ellipse cx="100" cy="58" rx="16" ry="36" transform="rotate(300 100 100)"/>
+        <circle cx="100" cy="100" r="15"/>
+      </svg>
+          <div class="lr-form" id="loginCard">
+            <h1 class="lr-title">Malabar Hallmarking System</h1>
+            <p class="lr-subtitle">Login in to your account to continue</p>
+
+            <div class="ff-login" id="ffLoginForm">
+              <div class="lr-group">
+                <label class="ff-field" id="ffUserField">
+                  <input type="text" id="loginUserId" placeholder="Username" autocomplete="off">
+                </label>
+              </div>
+              <div class="lr-group">
+                <label class="ff-field ff-pass" id="ffPassField">
+                  <input type="password" id="loginPassword" placeholder="Password" autocomplete="off">
+                </label>
+              </div>
+              <a href="#" class="lr-forgot" onclick="return false;">Forgot your password?</a>
+              <div class="lr-submit-wrap">
+                <button id="loginBtn" class="ff-send" type="button">
+                  <span class="ff-idle">LOG IN</span>
+                  <span class="ff-ok">Welcome</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="loginErrorMsg" class="login-error">Invalid credentials</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lgHooks" hidden>
+        <div id="greetingScene"></div>
+        <h1 id="greetingText"></h1>
+        <div id="lampScene"><div id="lampSwing"><div id="lampDust"></div>
+          <div id="lampThread" role="button" tabindex="0" aria-pressed="false"></div></div></div>
+        <button id="lampClose" type="button"></button>
+        <div id="heartParticles"></div>
+        <div id="heartGlitter"><span class="hg-sheen"></span></div>
+        <div id="neonClock"></div>
+      </div>
+
+      <div class="lg-pop" id="loginPop" role="status" aria-live="polite"><i id="loginPopIcon" class="fa fa-check-circle"></i><span id="loginPopMsg"></span></div>
+    </div>
+
+    <div class="toast" id="toast"><span id="toast-icon">✓</span><span id="toast-msg">Done</span></div>
+
+    <div id="themeSettingsModal" class="detail-overlay" style="z-index:2600;">
+        <div class="detail-card theme-modal-card">
+            <div class="detail-header">
+                <h3><i class="fa fa-cog"></i> Settings</h3>
+                <button class="detail-close" id="themeSettingsCloseBtn">&times;</button>
+            </div>
+            <div class="detail-body">
+                <p class="theme-modal-hint">Pick a shade below — 120 colors available. It updates the top bar, buttons, chat box, and the login page everywhere in the app.</p>
+                <div class="theme-swatch-grid" id="themeSwatchGrid"></div>
+                <div class="theme-custom-row">
+                    <label for="themeCustomColor"><i class="fa fa-eyedropper"></i> Custom color</label>
+                    <input type="color" id="themeCustomColor" value="#C2266E" />
+                </div>
+                <div class="theme-modal-actions">
+                    <button class="btn-30-outline" id="themeResetBtn" type="button">Reset to Default</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="wrapper" id="appWrapper" style="display:none;">
+
+        <header class="main-header">
+            <a href="#" class="logo">
+                
+                <span class="logo-full">Malabar Barcode</span>
+                <span class="logo-abbr">MB</span>
+            </a>
+            <nav class="navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" id="sidebarToggleBtn" type="button"><i class="fa fa-bars"></i></button>
+                </div>
+                <div id="globalLoader"><i class="fa fa-spinner fa-spin"></i></div>
+                <div class="navbar-right sidebar-toolbar">
+                    <div class="topbar-btn sidebar-clock" id="liveClockWrap"><i class="fa fa-clock-o"></i> <span id="liveClock"></span></div>
+                    <button class="topbar-btn sb-tool-btn bell-wrap" id="bellBtn" type="button" title="Notifications">
+                        <span class="bell-anim"><i class="fa fa-bell-o"></i></span>
+                        <span class="badge" id="bellBadge">0</span>
+                    </button>
+                    <button class="topbar-btn sb-tool-btn" id="themeSettingsBtn" type="button" title="Top Bar Color"><i class="fa fa-paint-brush"></i></button>
+                    <div class="topbar-divider"></div>
+                    <div class="topbar-user" id="logoutBtn" title="Click to logout">
+                        <div class="user-avatar"><span id="topbarUserInitials">AD</span></div>
+                        <div class="user-info">
+                            <div class="user-name" id="topbarUserName">Admin</div>
+                            <div class="user-role"><i class="fa fa-circle" style="color:#1abc9c;font-size:6px;"></i> Online</div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <aside class="main-sidebar" id="mainSidebar">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li id="navManualLi" class="active"><a href="#manual" data-tab="manual"><i class="fa fa-pencil-square-o"></i><span class="menu-label">Manual Entry</span></a></li>
+                    <li id="navUploadLi"><a href="#upload" data-tab="upload"><i class="fa fa-upload"></i><span class="menu-label">Upload Excel</span></a></li>
+                    <li id="navPasteLi"><a href="#paste" data-tab="paste"><i class="fa fa-clipboard"></i><span class="menu-label">Bulk Paste</span></a></li>
+                    <li id="navMtsManualLi"><a href="#mts-manual" data-tab="mts-manual"><i class="fa fa-address-card-o"></i><span class="menu-label">Manual Records</span></a></li>
+                    <li id="navMtsBarcodeLi"><a href="#mts-barcode" data-tab="mts-barcode"><i class="fa fa-barcode"></i><span class="menu-label">Barcode Printing</span></a></li>
+                    <li id="navMtsUploadLi"><a href="#mts-upload" data-tab="mts-upload"><i class="fa fa-cloud-upload"></i><span class="menu-label">Malabar Uploading</span></a></li>
+                    <li id="navSearchGenerateLi"><a href="#searchgenerate" data-tab="searchgenerate"><i class="fa fa-search"></i><span class="menu-label">Search & Generate</span></a></li>
+                    <li id="navLabelsLi"><a href="#labels" data-tab="labels"><i class="fa fa-tags"></i><span class="menu-label">Labels</span></a></li>
+                    <li id="navHistoryLi"><a href="#history" data-tab="history"><i class="fa fa-history"></i><span class="menu-label">History</span></a></li>
+                    <li id="navHmRecordsLi"><a href="#" id="navHmRecordsLink"><i class="fa fa-list-alt"></i><span class="menu-label">Hm Records</span></a></li>
+                    <li id="navSettingsLi"><a href="#" id="navSettingsLink"><i class="fa fa-cog"></i><span class="menu-label">Settings</span></a></li>
+                </ul>
+            </div>
+            <div class="sb-neon-clock" id="sbNeonClock" aria-hidden="true">
+                <svg class="snc-analog" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="snc-dial" cx="60" cy="60" r="56"/>
+                    <circle class="snc-ring" cx="60" cy="60" r="56"/>
+                    <circle class="snc-ring2" cx="60" cy="60" r="27"/>
+                    <circle class="snc-ring3" cx="60" cy="60" r="19"/>
+                    <g class="snc-ticks"><line x1="60" y1="9" x2="60" y2="14" transform="rotate(0 60 60)"/><line x1="60" y1="9" x2="60" y2="12" transform="rotate(30 60 60)"/><line x1="60" y1="9" x2="60" y2="12" transform="rotate(60 60 60)"/><line x1="60" y1="9" x2="60" y2="14" transform="rotate(90 60 60)"/><line x1="60" y1="9" x2="60" y2="12" transform="rotate(120 60 60)"/><line x1="60" y1="9" x2="60" y2="12" transform="rotate(150 60 60)"/><line x1="60" y1="9" x2="60" y2="14" transform="rotate(180 60 60)"/><line x1="60" y1="9" x2="60" y2="12" transform="rotate(210 60 60)"/><line x1="60" y1="9" x2="60" y2="12" transform="rotate(240 60 60)"/><line x1="60" y1="9" x2="60" y2="14" transform="rotate(270 60 60)"/><line x1="60" y1="9" x2="60" y2="12" transform="rotate(300 60 60)"/><line x1="60" y1="9" x2="60" y2="12" transform="rotate(330 60 60)"/></g>
+                    <g class="snc-nums"><text x="81.5" y="22.8" text-anchor="middle" dominant-baseline="central">1</text><text x="97.2" y="38.5" text-anchor="middle" dominant-baseline="central">2</text><text x="103.0" y="60.0" text-anchor="middle" dominant-baseline="central">3</text><text x="97.2" y="81.5" text-anchor="middle" dominant-baseline="central">4</text><text x="81.5" y="97.2" text-anchor="middle" dominant-baseline="central">5</text><text x="60.0" y="103.0" text-anchor="middle" dominant-baseline="central">6</text><text x="38.5" y="97.2" text-anchor="middle" dominant-baseline="central">7</text><text x="22.8" y="81.5" text-anchor="middle" dominant-baseline="central">8</text><text x="17.0" y="60.0" text-anchor="middle" dominant-baseline="central">9</text><text x="22.8" y="38.5" text-anchor="middle" dominant-baseline="central">10</text><text x="38.5" y="22.8" text-anchor="middle" dominant-baseline="central">11</text><text x="60.0" y="17.0" text-anchor="middle" dominant-baseline="central">12</text></g>
+                    <line class="snc-hand snc-h" id="sncH" x1="60" y1="60" x2="60" y2="36"/>
+                    <line class="snc-hand snc-m" id="sncM" x1="60" y1="60" x2="60" y2="22"/>
+                    <line class="snc-hand snc-s" id="sncS" x1="60" y1="66" x2="60" y2="18"/>
+                    <circle class="snc-pin" cx="60" cy="60" r="3"/>
+                </svg>
+                <div class="snc-digital"><span id="sncHr">12</span><span id="sncMin">00</span><span id="sncAp">AM</span></div>
+            </div>
+            <div class="sb-credit">Software Developed And Designed By <span class="sb-credit-name">Hari Prakash</span></div>
+        </aside>
+
+        <div class="dyn-minion dyn-ghost" id="dynMinion" data-mood="idle" aria-hidden="true">
+            <svg id="minionSvg" viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="gsBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c8ff5a" style="stop-color: color-mix(in srgb, var(--topbar-bg), #ffffff 55%)"/><stop offset="45%" stop-color="#5cf216" style="stop-color: var(--topbar-bg)"/><stop offset="100%" stop-color="#2fcc00" style="stop-color: color-mix(in srgb, var(--topbar-bg), #000000 30%)"/></linearGradient>
+                    <linearGradient id="gsShoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#86ff32" style="stop-color: color-mix(in srgb, var(--topbar-bg), #ffffff 40%)"/><stop offset="100%" stop-color="#1fb006" style="stop-color: color-mix(in srgb, var(--topbar-bg), #000000 25%)"/></linearGradient>
+                </defs>
+                <path d="M46,104 Q42,118 42,132" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+                <path d="M74,104 Q78,118 78,132" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+                <g>
+                    <path d="M24,148 Q22,134 36,134 L50,134 Q56,130 58,140 L58,150 Q58,156 50,156 L30,156 Q24,156 24,148 Z" fill="url(#gsShoe)" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M30,156 Q28,146 40,146 L56,146 L56,150 Q56,156 50,156 Z" fill="#ffffff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M34,136 L48,140 M36,141 L50,145" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><path d="M24,154 Q24,160 32,160 L52,160 Q58,160 58,154 L58,152 L24,152 Z" fill="#ffffff" stroke="#111" stroke-width="1.4"/>
+                </g>
+                <g transform="translate(36 0)">
+                    <path d="M24,148 Q22,134 36,134 L50,134 Q56,130 58,140 L58,150 Q58,156 50,156 L30,156 Q24,156 24,148 Z" fill="url(#gsShoe)" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M30,156 Q28,146 40,146 L56,146 L56,150 Q56,156 50,156 Z" fill="#ffffff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M34,136 L48,140 M36,141 L50,145" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><path d="M24,154 Q24,160 32,160 L52,160 Q58,160 58,154 L58,152 L24,152 Z" fill="#ffffff" stroke="#111" stroke-width="1.4"/>
+                </g>
+                <path d="M60,112 C40,96 8,76 8,46 C8,24 22,12 38,12 C48,12 56,18 60,28 C64,18 72,12 82,12 C98,12 112,24 112,46 C112,76 80,96 60,112 Z" fill="url(#gsBody)" stroke="#1d7a05" style="stroke: color-mix(in srgb, var(--topbar-bg), #000000 45%)" stroke-width="2.6" stroke-linejoin="round"/>
+                <ellipse cx="34" cy="26" rx="13" ry="6.5" transform="rotate(-22 34 26)" fill="#ffffff" opacity="0.7"/>
+                <ellipse cx="96" cy="30" rx="4" ry="8" transform="rotate(20 96 30)" fill="#ffffff" opacity="0.6"/>
+                <circle cx="100" cy="54" r="3" fill="#ffffff" opacity="0.6"/>
+                <g data-show="angry"><path d="M60,112 C40,96 8,76 8,46 C8,24 22,12 38,12 C48,12 56,18 60,28 C64,18 72,12 82,12 C98,12 112,24 112,46 C112,76 80,96 60,112 Z" fill="#ff3a1a" opacity="0.12"/></g>
+                <path d="M30,30 Q40,22 52,28" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round"/>
+                <path d="M68,28 Q80,22 90,30" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round"/>
+                <g data-show="angry"><path d="M26,24 L52,36" stroke="#111" stroke-width="4.4" stroke-linecap="round"/><path d="M94,24 L68,36" stroke="#111" stroke-width="4.4" stroke-linecap="round"/></g>
+                <g class="mn-eyeball l" data-hide="thumb">
+                    <ellipse cx="42" cy="46" rx="12" ry="14.5" fill="#ffffff" stroke="#111" stroke-width="2.4"/>
+                    <g id="mnPupilL"><ellipse cx="42" cy="48" rx="6" ry="8.5" fill="#0b0b0b"/><circle cx="45" cy="42" r="3.4" fill="#ffffff"/><circle cx="39.5" cy="52" r="1.3" fill="#ffffff" opacity="0.9"/></g>
+                </g>
+                <g class="mn-eyeball r" data-hide="thumb">
+                    <ellipse cx="78" cy="46" rx="12" ry="14.5" fill="#ffffff" stroke="#111" stroke-width="2.4"/>
+                    <g id="mnPupilR"><ellipse cx="78" cy="48" rx="6" ry="8.5" fill="#0b0b0b"/><circle cx="81" cy="42" r="3.4" fill="#ffffff"/><circle cx="75.5" cy="52" r="1.3" fill="#ffffff" opacity="0.9"/></g>
+                </g>
+                <g data-show="thumb"><path d="M31,48 Q42,36 53,48" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round"/><path d="M67,48 Q78,36 89,48" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round"/></g>
+                <ellipse cx="28" cy="66" rx="7" ry="4" fill="#c8ff7a" opacity="0.8"/><ellipse cx="92" cy="66" rx="7" ry="4" fill="#c8ff7a" opacity="0.8"/>
+                <g data-show="idle"><path d="M46,68 Q60,74 74,68 Q60,98 46,68 Z" fill="#111" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><path d="M52,84 Q60,76 68,84 Q60,92 52,84 Z" fill="#ff5f7e"/></g>
+                <g data-show="smile"><path d="M46,68 Q60,74 74,68 Q60,98 46,68 Z" fill="#111" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><path d="M52,84 Q60,76 68,84 Q60,92 52,84 Z" fill="#ff5f7e"/></g>
+                <g data-show="thumb"><path d="M46,68 Q60,74 74,68 Q60,98 46,68 Z" fill="#111" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><path d="M52,84 Q60,76 68,84 Q60,92 52,84 Z" fill="#ff5f7e"/></g>
+                <g data-show="laugh"><path d="M42,66 Q60,104 78,66 Q60,72 42,66 Z" fill="#111" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="60" cy="84" rx="10" ry="6" fill="#ff5f7e"/></g>
+                <g data-show="angry"><path d="M48,92 Q60,80 72,92 Q60,86 48,92 Z" fill="#111" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/></g>
+                <g data-show="laugh"><path d="M28,58 q-5,8 0,11 q5,-3 0,-11 Z" fill="#6cc8ff" stroke="#2b7fb0" stroke-width="0.8"/><path d="M92,58 q-5,8 0,11 q5,-3 0,-11 Z" fill="#6cc8ff" stroke="#2b7fb0" stroke-width="0.8"/></g>
+
+
+            </svg>
+        </div>
+
+        <div class="dyn-island" id="dynIsland" aria-expanded="false">
+            <div class="island-mini" id="islandMini" role="button" tabindex="0" aria-label="Open dynamic island">
+                <span class="island-mini-ico"><i id="islandMiniIcon" class="fa fa-pencil-square-o"></i></span>
+                <span class="island-mini-text" id="islandMiniText">Manual Entry</span>
+                <span class="island-live"></span>
+            </div>
+            <div class="island-panel" id="islandPanel" aria-hidden="true">
+                <div class="island-head" id="islandHead">
+                    <div class="island-ico"><i id="islandIcon" class="fa fa-pencil-square-o"></i></div>
+                    <div class="island-titles">
+                        <div class="island-title" id="islandTitle">Manual Entry</div>
+                        <div class="island-sub" id="islandSub">You are working in this section</div>
+                    </div>
+                    <button type="button" class="island-close" id="islandClose" aria-label="Collapse">&times;</button>
+                </div>
+                <div class="island-stats" id="islandStats"></div>
+                <div class="island-nav-label">Jump to</div>
+                <div class="island-nav" id="islandNav"></div>
+            </div>
+            <div class="island-toast-tint" aria-hidden="true"></div>
+            <div class="island-toast" id="islandToast" role="status" aria-live="polite">
+                <span class="island-toast-msg" id="islandToastMsg"></span>
+            </div>
+            <div class="island-toast-bar" id="islandToastBar" aria-hidden="true"></div>
+        </div>
+        <div class="island-bubble" id="islandBubble" aria-hidden="true"></div>
+
+        <div class="content-wrapper" id="contentWrapper">
+        <div class="hm-panel view-30" id="panel-hm-records">
+            <div class="page-header">
+                <h1><i class="fa fa-list-alt"></i> Hm Records</h1>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <button class="btn-30 btn-30-outline btn-30-sm" id="hmResetBtn" type="button">Reset</button>
+                    <button class="btn-30 btn-30-outline btn-30-sm" id="hmRegenBtn" type="button">Regenerate Weights</button>
+                    <button class="btn-30 btn-30-primary btn-30-sm" type="button" data-hm-export="records">Download Excel</button>
+                </div>
+            </div>
+            <div class="form-card">
+                <div class="form-title"><i class="fa fa-id-card"></i> Party Details (fill before loading details)</div>
+                <div class="hm-two hm-small" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+                    <div class="field"><label>LICENSE</label>
+                        <select id="hmLicense"><option value="">Select license</option><option value="SURABI">SURABI</option><option value="PARTY">PARTY</option></select></div>
+                    <div class="field"><label>PARTY NAME</label><input type="text" id="hmParty" placeholder="Party name"></div>
+                    <div class="field"><label>KT</label>
+                        <select id="hmKT"><option value="">Select KT</option><option value="22KT">22KT</option><option value="18KT">18KT</option></select></div>
+                </div>
+                <div class="hm-two hm-small" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                    <div class="field"><label>Request No</label><input type="text" id="hmReqNo" placeholder="Request no"></div>
+                    <div class="field" style="max-width:260px;"><label>Declared Purity</label><input type="text" id="hmPurity" value="22K916"></div>
+                </div>
+                <div class="hm-note" id="hmLockNote"></div>
+            </div>
+
+            <div class="form-card">
+                <div class="hm-two">
+                    <div>
+                        <div class="upload-zone-30 hm-drop" id="hmDrop">
+                            <div class="upload-icon">📂</div>
+                            <h3>Click or Drag & Drop</h3>
+                            <p>.xlsx · .xls · .csv details file</p>
+                        </div>
+                        <input type="file" id="hmFile" accept=".xlsx,.xls,.csv" style="display:none">
+                    </div>
+                    <div>
+                        <div class="form-title"><i class="fa fa-clipboard"></i> Bulk Paste</div>
+                        <textarea class="paste-textarea" id="hmBulk" placeholder="Paste rows here (tab or comma separated). Example: STUD	S001	1.2"></textarea>
+                        <div class="action-row" style="margin-top:6px;">
+                            <button class="btn-30 btn-30-primary" id="hmBulkBtn" type="button">Load Pasted Details</button>
+                            <button class="btn-30 btn-30-outline" id="hmBulkClear" type="button">Clear</button>
+                            <button class="btn-30 btn-30-outline" id="hmTemplateBtn" type="button">Download Template</button>
+                            <button class="btn-30 btn-30-outline" id="hmSampleBtn" type="button">Load Sample Data</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="hm-note">Melting samples are random 1.11 to 1.99 g. Scrapping samples are random 0.32 to 0.99 g. Type over any weight box to change it.</div>
+            </div>
+
+            <div class="form-card">
+                <div class="form-title"><i class="fa fa-flask"></i> Samples</div>
+                <div class="table-container hm-table-wrap">
+                    <table class="data-table" style="min-width:560px;">
+                        <thead><tr><th>Product</th><th>Method</th><th>Qty</th><th>Sample Tag</th><th>Weight (g)</th></tr></thead>
+                        <tbody id="hmSamplesBody"><tr><td colspan="5" class="empty-row">No details loaded yet</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="form-title hm-title-row"><span><i class="fa fa-table"></i> Records</span><button class="btn-30 btn-30-outline btn-30-sm" type="button" data-hm-copy="records">Copy Details</button></div>
+                <div class="table-container hm-table-wrap" id="hmRecordsWrap"><div class="hm-empty">No details loaded yet</div></div>
+            </div>
+        </div>
+
+        <div class="hm-panel view-30" id="panel-hm-summary">
+            <div class="page-header">
+                <h1><i class="fa fa-calculator"></i> Hm Summary</h1>
+                <button class="btn-30 btn-30-primary btn-30-sm" type="button" data-hm-export="summary">Download Excel</button>
+            </div>
+            <div class="form-card">
+                <div class="hm-two" style="grid-template-columns: minmax(0,1fr) minmax(0,1fr);">
+                                        <div class="field"><label>Title (LICENSE-PARTY NAME-KT)</label><input type="text" id="hmTitle" readonly placeholder="Filled from the party details"></div>
+                </div>
+                <div class="hm-top" id="hmSummaryTop"></div>
+                <div class="hm-stats" style="margin-top:10px;">
+                    <div class="stats-card"><div class="stats-icon" style="background:var(--gold);"><i class="fa fa-list"></i></div><div class="stats-content"><span class="stats-number" id="hmSumQty">0</span><div class="stats-text">Qty</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#00a65a;"><i class="fa fa-balance-scale"></i></div><div class="stats-content"><span class="stats-number" id="hmSumWt">0.000</span><div class="stats-text">Weight</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#f39c12;"><i class="fa fa-balance-scale"></i></div><div class="stats-content"><span class="stats-number" id="hmSumBill">0.000</span><div class="stats-text">Bill</div></div></div>
+                </div>
+            </div>
+            <div class="form-card">
+                <div class="form-title hm-title-row"><span><i class="fa fa-table"></i> Product Summary</span><button class="btn-30 btn-30-outline btn-30-sm" type="button" data-hm-copy="summary">Copy Details</button></div>
+                <div class="table-container hm-table-wrap" id="hmSummaryWrap"><div class="hm-empty">No details loaded yet</div></div>
+            </div>
+        </div>
+
+        <div class="hm-panel view-30" id="panel-hm-upload">
+            <div class="page-header">
+                <h1><i class="fa fa-cloud-upload"></i> Hm Upload</h1>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <a class="btn-30 btn-30-primary btn-30-sm" href="https://huid.manakonline.in/MANAK/eBISLogin" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Go to Make Request</a>
+                <button class="btn-30 btn-30-primary btn-30-sm" type="button" data-hm-export="upload">Download Excel</button>
+                </div>
+            </div>
+            <div class="form-card">
+                                <div class="hm-note">Every piece with quantity 1, weight including its sample, and tag ID. Bangles use a B tag prefix.</div>
+            </div>
+            <div class="form-card">
+                <div class="form-title hm-title-row"><span><i class="fa fa-table"></i> Upload Rows</span><button class="btn-30 btn-30-outline btn-30-sm" type="button" data-hm-copy="upload">Copy Details</button></div>
+                <div class="table-container hm-table-wrap" id="hmUploadWrap"><div class="hm-empty">No details loaded yet</div></div>
+            </div>
+        </div>
+
+
+
+            <div class="view-panel active view-30" id="panel-manual">
+                <div class="page-header">
+                    <h1><i class="fa fa-pencil-square-o"></i> Manual Entry</h1>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('mts-manual')">Goto Manual Records</button>
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('labels')">Goto Labels</button>
+                        <span style="font-size:11px;color:#777;font-family:'Courier New',monospace;">Records: <span id="manual-record-count-header">0</span></span>
+                    </div>
+                </div>
+                <div class="manual-stats-wrap">
+                    <div class="stats-card"><div class="stats-icon" style="background:var(--gold);"><i class="fa fa-list"></i></div><div class="stats-content"><span class="stats-number" id="manualStatsCount">0</span><div class="stats-text">Total</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#00a65a;"><i class="fa fa-balance-scale"></i></div><div class="stats-content"><span class="stats-number" id="manualStatsGwt">0.000</span><div class="stats-text">Gwt</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#f39c12;"><i class="fa fa-balance-scale"></i></div><div class="stats-content"><span class="stats-number" id="manualStatsLwt">0.000</span><div class="stats-text">Lwt</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#2c6b9e;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="manualStatsRB">0</span><div class="stats-text">RB</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#1d7a4a;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="manualStatsARB">0</span><div class="stats-text">ARB</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#b85b1a;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="manualStatsLO">0</span><div class="stats-text">LO</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#7d3c8e;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="manualStatsCO">0</span><div class="stats-text">CO</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#e67e22;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="manualStatsSO">0</span><div class="stats-text">SO</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#c0392b;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="manualStatsCD">0</span><div class="stats-text">CD</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#16a085;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="manualStatsESO">0</span><div class="stats-text">ESO</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#607d8b;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="manualStatsOther">0</span><div class="stats-text">Other</div></div></div>
+                </div>
+                <div class="manual-two-col">
+                    <div class="manual-form-col">
+                        <div class="form-card">
+                            <div class="form-title"><i class="fa fa-plus-circle"></i> Add / Edit Record</div>
+                            <div class="field-row"><div class="field"><label>Code *</label><input type="text" id="f-code" placeholder="e.g. RB001" /></div><div class="field"><label>DNo *</label><input type="text" id="f-dno" placeholder="e.g. 23633OS" /></div></div>
+                            <div class="field-row"><div class="field"><label>SoRb *</label><input type="text" id="f-sorb" placeholder="e.g. 1304RB2600455-012" /></div><div class="field"><label>TagId *</label><input type="text" id="f-tagid" placeholder="e.g. 123456P12" /></div></div>
+                            <div class="field-row"><div class="field"><label>Gwt *</label><input type="text" id="f-gwt" placeholder="12.500" /></div><div class="field"><label>Lwt *</label><input type="text" id="f-lwt" placeholder="1.200" /></div></div>
+                            <div class="form-actions">
+                                <button class="btn-30 btn-30-success" id="addManualBtn" onclick="addManualRecord()">Add</button>
+                                <button class="btn-30 btn-30-primary" id="updateManualBtn" onclick="updateManualRecord()">Update</button>
+                                <button class="btn-30 btn-30-outline" onclick="clearManualForm()">Clear</button>
+                            </div>
+                            <div class="generate-wrap">
+                                <button class="btn-30 btn-30-primary btn-30-full" onclick="generateFromManual()">Generate Labels</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="manual-records-col">
+                        <div class="table-controls">
+                            <span class="record-label"><i class="fa fa-database"></i> Records</span>
+                            <div class="action-row">
+                                <button class="btn-30 btn-30-outline btn-30-sm" onclick="selectAllManual()">Select All</button>
+                                <button class="btn-30 btn-30-danger btn-30-sm" onclick="deleteSelectedManual()">Delete Selected</button>
+                                <button class="btn-30 btn-30-outline btn-30-sm" onclick="clearAllManual()">Clear All</button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead><tr><th style="width:4%;"><input type="checkbox" id="chk-all-manual" onchange="toggleAllManual(this)" /></th><th style="width:12%;">Code</th><th style="width:12%;">DNo</th><th style="width:15%;">SoRb</th><th style="width:12%;">TagId</th><th style="width:10%;">Gwt</th><th style="width:10%;">Lwt</th><th style="width:10%;">Type</th><th style="width:10%;"></th></tr></thead>
+                                <tbody id="manual-records-body"><tr><td colspan="9" class="empty-row">No records yet. Add one above.</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-panel view-30" id="panel-upload">
+                <div class="page-header">
+                    <h1><i class="fa fa-upload"></i> Upload Excel</h1>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('labels')">Goto Labels</button>
+                    </div>
+                </div>
+                <div class="form-card">
+                    <div class="upload-two-col">
+                        <div class="upload-left-col">
+                            <div class="upload-zone-30" id="upload-zone" onclick="document.getElementById('excel-file').click()" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)">
+                                <div class="upload-icon">📂</div>
+                                <h3>Click or Drag & Drop</h3>
+                                <p>.xlsx · .xls supported</p>
+                            </div>
+                            <input type="file" id="excel-file" accept=".xlsx,.xls" style="display:none" onchange="handleExcel(this)" />
+                            <div class="action-row" style="margin-top:10px;">
+                                <button class="btn-30 btn-30-outline btn-30-full" onclick="downloadTemplate()">Download CSV Template</button>
+                            </div>
+                            <div class="col-guide-30">
+                                <div class="col-chip-30"><strong>Code</strong></div><div class="col-chip-30"><strong>DNo</strong></div>
+                                <div class="col-chip-30"><strong>SoRb</strong></div><div class="col-chip-30"><strong>TagId</strong></div>
+                                <div class="col-chip-30"><strong>Gwt</strong></div><div class="col-chip-30"><strong>Lwt</strong></div>
+                            </div>
+                        </div>
+                        <div class="upload-right-col">
+                            <div class="upload-summary-box">
+                                <div class="summary-title"><i class="fa fa-bar-chart"></i> Upload Summary</div>
+                                <div class="summary-item"><span class="label">Total Barcodes</span><span class="value" id="summaryCount">0</span></div>
+                                <div class="summary-item"><span class="label">Total Gwt</span><span class="value" id="summaryGwt">0.000</span></div>
+                                <div class="summary-item"><span class="label">Total Lwt</span><span class="value" id="summaryLwt">0.000</span></div>
+                                <div class="summary-item"><span class="label">Designs (DNo)</span><span class="value" id="summaryDesigns">0</span></div>
+                                <div class="summary-item type-rb"><span class="label">RB</span><span class="value" id="summaryRB">0</span></div>
+                                <div class="summary-item type-arb"><span class="label">ARB</span><span class="value" id="summaryARB">0</span></div>
+                                <div class="summary-item type-lo"><span class="label">LO</span><span class="value" id="summaryLO">0</span></div>
+                                <div class="summary-item type-co"><span class="label">CO</span><span class="value" id="summaryCO">0</span></div>
+                                <div class="summary-item type-so"><span class="label">SO</span><span class="value" id="summarySO">0</span></div>
+                                <div class="summary-item type-eso"><span class="label">ESO</span><span class="value" id="summaryESO">0</span></div>
+                                <div class="summary-item type-cd"><span class="label">CD</span><span class="value" id="summaryCD">0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="excel-empty" style="text-align:center;padding:25px 0;color:#999;display:block;margin-top:8px;">
+                        <div style="font-size:32px;margin-bottom:6px;">📊</div>
+                        <div style="font-size:13px;font-weight:600;">No file uploaded yet</div>
+                        <div style="font-size:11px;font-family:'Courier New',monospace;">Upload your Excel file using the zone above</div>
+                    </div>
+                    <div id="excel-preview-wrap" style="display:none;margin-top:10px;" class="upload-preview-wrap">
+                        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#8a6420;margin-bottom:8px;"><i class="fa fa-eye"></i> Imported Data Preview</div>
+                        <div class="table-container">
+                            <table class="data-table" style="min-width:700px;">
+                                <thead><tr><th style="width:4%;">#</th><th style="width:14%;">Code</th><th style="width:14%;">DNo</th><th style="width:17%;">SoRb</th><th style="width:14%;">TagId</th><th style="width:11%;">Gwt</th><th style="width:11%;">Lwt</th></tr></thead>
+                                <tbody id="excel-preview-body"></tbody>
+                            </table>
+                        </div>
+                        <div class="action-row" style="margin-top:10px;">
+                            <button class="btn-30 btn-30-success" onclick="confirmImport()">Confirm & Generate Labels</button>
+                            <button class="btn-30 btn-30-outline" onclick="cancelImport()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-panel view-30" id="panel-paste">
+                <div class="page-header">
+                    <h1><i class="fa fa-clipboard"></i> Bulk Paste</h1>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                        <span style="font-size:11px;color:#777;font-family:'Courier New',monospace;">Paste tab-separated or comma-separated data</span>
+                    </div>
+                </div>
+                <div class="form-card">
+                    <div class="form-title"><i class="fa fa-paste"></i> Paste Data</div>
+                    <div class="field">
+                        <label>Paste your data here (tab or comma separated, one record per line)</label>
+                        <textarea class="paste-textarea" id="pasteData" placeholder="RB001	23633OS	1304RB2600455-012	123456P12	12.500	1.200"></textarea>
+                        <div class="paste-help"><strong>Format:</strong> <code>Code</code>, <code>DNo</code>, <code>SoRb</code>, <code>TagId</code>, <code>Gwt</code>, <code>Lwt</code> &bull; Use <strong>TAB</strong> or <strong>COMMA</strong></div>
+                    </div>
+                    <div class="action-row" style="margin-top:6px;">
+                        <button class="btn-30 btn-30-primary" onclick="parsePasteData()">Parse & Preview</button>
+                        <button class="btn-30 btn-30-outline" onclick="clearPasteData()">Clear</button>
+                        <button class="btn-30 btn-30-outline" onclick="loadPasteSample()">Load Sample Data</button>
+                        <button class="btn-30 btn-30-primary" onclick="parsePasteDataAndPrintAll()">Parse & Print All</button>
+                    </div>
+                    <div id="pasteSummary" style="display:none; margin-top:10px;">
+                        <div class="paste-stats-wrap">
+                            <div class="stats-card"><div class="stats-icon" style="background:var(--gold);"><i class="fa fa-list"></i></div><div class="stats-content"><span class="stats-number" id="pasteStatsCount">0</span><div class="stats-text">Records</div></div></div>
+                            <div class="stats-card"><div class="stats-icon" style="background:#00a65a;"><i class="fa fa-balance-scale"></i></div><div class="stats-content"><span class="stats-number" id="pasteStatsGwt">0.000</span><div class="stats-text">Gwt</div></div></div>
+                            <div class="stats-card"><div class="stats-icon" style="background:#f39c12;"><i class="fa fa-balance-scale"></i></div><div class="stats-content"><span class="stats-number" id="pasteStatsLwt">0.000</span><div class="stats-text">Lwt</div></div></div>
+                            <div class="stats-card"><div class="stats-icon" style="background:#8e44ad;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="pasteStatsDesigns">0</span><div class="stats-text">DNo</div></div></div>
+                            <div class="stats-card"><div class="stats-icon" style="background:#2c6b9e;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="pasteStatsRB">0</span><div class="stats-text">RB</div></div></div>
+                            <div class="stats-card"><div class="stats-icon" style="background:#1d7a4a;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="pasteStatsARB">0</span><div class="stats-text">ARB</div></div></div>
+                            <div class="stats-card"><div class="stats-icon" style="background:#b85b1a;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="pasteStatsLO">0</span><div class="stats-text">LO</div></div></div>
+                            <div class="stats-card"><div class="stats-icon" style="background:#7d3c8e;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="pasteStatsCO">0</span><div class="stats-text">CO</div></div></div>
+                            <div class="stats-card"><div class="stats-icon" style="background:#e67e22;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="pasteStatsSO">0</span><div class="stats-text">SO</div></div></div>
+                            <div class="stats-card"><div class="stats-icon" style="background:#c0392b;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="pasteStatsCD">0</span><div class="stats-text">CD</div></div></div>
+                            <div class="stats-card"><div class="stats-icon" style="background:#16a085;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="pasteStatsESO">0</span><div class="stats-text">ESO</div></div></div>
+                        </div>
+                        <div class="paste-preview-wrap">
+                            <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#8a6420;margin-bottom:8px;"><i class="fa fa-eye"></i> Parsed Data Preview</div>
+                            <div class="table-container" style="max-height:240px;">
+                                <table class="data-table" style="min-width:700px;">
+                                    <thead><tr><th style="width:4%;">#</th><th style="width:14%;">Code</th><th style="width:14%;">DNo</th><th style="width:17%;">SoRb</th><th style="width:14%;">TagId</th><th style="width:11%;">Gwt</th><th style="width:11%;">Lwt</th></tr></thead>
+                                    <tbody id="paste-preview-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-panel view-30 customize-panel" id="panel-customize">
+                <div class="page-header"><h1><i class="fa fa-sliders"></i> Barcode Format Settings</h1></div>
+                <div class="custom-settings-grid">
+                    <div class="custom-setting-card">
+                        <div class="setting-title"><i class="fa fa-font"></i> Font Sizes</div>
+                        <div class="field-row"><div class="field"><label>Code Text Size</label><input type="number" id="custom-code-font-size" value="7.0" step="0.5" min="4" max="14" /></div><div class="field"><label>Data Text Size</label><input type="number" id="custom-data-font-size" value="9.0" step="0.5" min="6" max="16" /></div></div>
+                        <div class="field"><label>Line Height (gap)</label><input type="number" id="custom-line-gap" value="4.05" step="0.05" min="2" max="10" /></div>
+                        <div style="margin-top:6px;"><button class="btn-30 btn-30-primary btn-30-sm" onclick="applyFormatSettings()">Apply Format</button><button class="btn-30 btn-30-outline btn-30-sm" onclick="resetFormatSettings()">Reset</button></div>
+                    </div>
+                    <div class="custom-setting-card">
+                        <div class="setting-title"><i class="fa fa-qrcode"></i> QR Code Alignment</div>
+                        <div class="field"><label>QR1 Left Offset (mm)</label><input type="number" id="custom-qr1-offset" value="11.15" step="0.5" min="2" max="30" /></div>
+                        <div class="field"><label>QR1 Top Offset (mm)</label><input type="number" id="custom-qr1-top" value="3.60" step="0.5" min="1" max="12" /></div>
+                        <div style="margin-top:6px;"><button class="btn-30 btn-30-primary btn-30-sm" onclick="applyQrAlignment()">Apply Alignment</button></div>
+                    </div>
+                    <div class="custom-setting-card">
+                        <div class="setting-title"><i class="fa fa-arrows-alt"></i> Label Layout</div>
+                        <div class="field"><label>Data Section Left Offset (mm)</label><input type="number" id="custom-data-left" value="40.50" step="0.5" min="20" max="70" /></div>
+                        <div class="field"><label>Data Section Top Offset (mm)</label><input type="number" id="custom-data-top" value="2.70" step="0.5" min="1" max="10" /></div>
+                        <div class="field"><label>Data Section Width (mm)</label><input type="number" id="custom-data-width" value="52.0" step="1" min="30" max="70" /></div>
+                        <div style="margin-top:6px;"><button class="btn-30 btn-30-primary btn-30-sm" onclick="applyLayoutSettings()">Apply Layout</button></div>
+                    </div>
+                    <div class="custom-setting-card">
+                        <div class="setting-title"><i class="fa fa-paint-brush"></i> Color Settings</div>
+                        <div class="field"><label>Label Background Color</label><input type="color" id="custom-bg-color" value="#ffffff" style="height:28px;padding:2px;" /></div>
+                        <div class="field"><label>Text Color</label><input type="color" id="custom-text-color" value="#0f172a" style="height:28px;padding:2px;" /></div>
+                        <div style="margin-top:6px;"><button class="btn-30 btn-30-primary btn-30-sm" onclick="applyColorSettings()">Apply Colors</button><button class="btn-30 btn-30-outline btn-30-sm" onclick="resetColorSettings()">Reset</button></div>
+                    </div>
+                </div>
+                <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="btn-30 btn-30-success" onclick="saveCustomPreset()">Save as Preset</button>
+                    <button class="btn-30 btn-30-outline" onclick="loadCustomPreset()">Load Preset</button>
+                    <button class="btn-30 btn-30-primary" onclick="applyAllCustomSettings()">Apply All Settings</button>
+                </div>
+            </div>
+
+            <div class="view-panel view-30" id="panel-fields">
+                <div class="page-header"><h1><i class="fa fa-list-alt"></i> Manage Fields</h1></div>
+                <div class="form-card">
+                    <div class="form-title"><i class="fa fa-puzzle-piece"></i> Active Fields</div>
+                    <div class="field-list" id="field-list-container"></div>
+                    <div style="margin-top:10px;font-size:10px;color:#888;font-family:'Courier New',monospace;padding:6px;background:#f9fafc;border:1px solid #eee;border-radius:2px;">
+                        <i class="fa fa-info-circle"></i> Toggle the <strong>eye icon</strong> to show/hide each field.
+                    </div>
+                    <div style="margin-top:10px;">
+                        <button class="btn-30 btn-30-primary" onclick="applyFieldChanges()">Apply & Regenerate Labels</button>
+                        <button class="btn-30 btn-30-outline btn-30-sm" onclick="resetFieldsToDefault()" style="margin-left:5px;">Reset Defaults</button>
+                    </div>
+                    <div style="margin-top:10px;border-top:1px solid #eee;padding-top:10px;">
+                        <div class="field-row"><div class="field"><label>Add Custom Field Name</label><input type="text" id="new-field-name" placeholder="e.g. BatchNo" /></div><div class="field"><label>Default Value</label><input type="text" id="new-field-value" placeholder="e.g. A-001" /></div></div>
+                        <button class="btn-30 btn-30-success btn-30-sm" onclick="addCustomField()">Add Custom Field</button>
+                        <button class="btn-30 btn-30-danger btn-30-sm" onclick="removeAllCustomFields()">Remove All Custom</button>
+                    </div>
+                </div>
+                <div class="form-card" style="margin-top:10px;">
+                    <div class="form-title"><i class="fa fa-eye"></i> Field Preview</div>
+                    <div style="font-size:10px;font-family:'Courier New',monospace;color:#555;line-height:1.8;padding:6px;background:#fafafa;border:1px solid #eee;border-radius:2px;min-height:50px;" id="field-preview-area">
+                        <span style="color:#999;">Fields will appear in this order on the barcode</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-panel view-30 qr-editor-panel" id="panel-qreditor">
+                <div class="page-header"><h1><i class="fa fa-qrcode"></i> QR Code Editor</h1></div>
+                <div class="form-card">
+                    <div class="form-title"><i class="fa fa-edit"></i> QR Content Editor</div>
+                    <div class="field-row"><div class="field"><label>QR1 (SoRb) Content</label><input type="text" id="qr1-edit-content" placeholder="e.g. 1304RB2600455-012" /></div><div class="field"><label>QR1 Size</label><input type="number" id="qr1-edit-size" value="16" step="1" min="8" max="30" /></div></div>
+                    <div class="field-row"><div class="field"><label>QR2 (TagId) Content</label><input type="text" id="qr2-edit-content" placeholder="e.g. 123456P12" /></div><div class="field"><label>QR2 Size</label><input type="number" id="qr2-edit-size" value="14" step="1" min="8" max="30" /></div></div>
+                    <div class="action-row" style="margin-top:6px;">
+                        <button class="btn-30 btn-30-primary" onclick="applyQrEdits()">Apply QR Changes</button>
+                        <button class="btn-30 btn-30-success" onclick="applyQrEditsAndRegenerate()">Apply & Regenerate Labels</button>
+                        <button class="btn-30 btn-30-outline" onclick="resetQrEdits()">Reset</button>
+                    </div>
+                </div>
+                <div class="form-card" style="margin-top:10px;">
+                    <div class="form-title"><i class="fa fa-eye"></i> QR Preview</div>
+                    <div class="qr-editor-preview">
+                        <div class="qr-preview-box"><div style="font-size:9px;color:#777;font-weight:600;margin-bottom:3px;">QR1 (SoRb)</div><canvas id="qr1-edit-preview" width="100" height="100"></canvas><div style="font-size:9px;color:#555;margin-top:3px;font-family:'Courier New',monospace;" id="qr1-preview-text">—</div></div>
+                        <div class="qr-preview-box"><div style="font-size:9px;color:#777;font-weight:600;margin-bottom:3px;">QR2 (TagId)</div><canvas id="qr2-edit-preview" width="100" height="100"></canvas><div style="font-size:9px;color:#555;margin-top:3px;font-family:'Courier New',monospace;" id="qr2-preview-text">—</div></div>
+                    </div>
+                    <div style="margin-top:6px;"><button class="btn-30 btn-30-outline btn-30-sm" onclick="previewQrEdits()">Refresh Preview</button></div>
+                </div>
+            </div>
+
+            <div class="view-panel view-30" id="panel-barcodetype">
+                <div class="page-header"><h1><i class="fa fa-barcode"></i> Barcode Type</h1></div>
+                <div class="form-card">
+                    <div class="form-title"><i class="fa fa-exchange"></i> Select Barcode Symbology</div>
+                    <div class="barcode-type-selector" id="barcode-type-selector">
+                        <button class="barcode-type-btn active" data-type="qrcode" onclick="selectBarcodeType('qrcode')">QR Code</button>
+                        <button class="barcode-type-btn" data-type="code128" onclick="selectBarcodeType('code128')">Code128</button>
+                        <button class="barcode-type-btn" data-type="ean13" onclick="selectBarcodeType('ean13')">EAN-13</button>
+                        <button class="barcode-type-btn" data-type="ean8" onclick="selectBarcodeType('ean8')">EAN-8</button>
+                        <button class="barcode-type-btn" data-type="code39" onclick="selectBarcodeType('code39')">Code39</button>
+                        <button class="barcode-type-btn" data-type="datamatrix" onclick="selectBarcodeType('datamatrix')">Data Matrix</button>
+                        <button class="barcode-type-btn" data-type="pdf417" onclick="selectBarcodeType('pdf417')">PDF417</button>
+                        <button class="barcode-type-btn" data-type="aztec" onclick="selectBarcodeType('aztec')">Aztec</button>
+                    </div>
+                    <div style="margin-top:10px;">
+                        <div class="field"><label>Barcode Text (for 1D barcodes)</label><input type="text" id="barcode-type-text" value="123456789012" /></div>
+                        <div style="margin-top:6px;"><button class="btn-30 btn-30-primary" onclick="applyBarcodeType()">Apply Barcode Type</button><button class="btn-30 btn-30-success" onclick="applyBarcodeTypeAndRegenerate()">Apply & Regenerate</button></div>
+                    </div>
+                    <div style="margin-top:10px;padding:8px;background:#f9fafc;border:1px solid #eee;border-radius:2px;font-size:10px;font-family:'Courier New',monospace;color:#555;" id="barcode-type-info">
+                        <strong>Current:</strong> QR Code — 2D matrix barcode
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-panel view-30 search-generate-panel" id="panel-searchgenerate">
+                <div class="page-header"><h1><i class="fa fa-search"></i> Search & Generate</h1></div>
+                <div class="form-card">
+                    <div class="form-title"><i class="fa fa-search"></i> Search Records</div>
+                    <div class="search-generate-wrap">
+                        <input type="text" id="search-generate-input" placeholder="Search by Code, DNo, SoRb, TagId, Gwt, Lwt..." oninput="performSearchGenerate()" />
+                        <select id="search-generate-type" onchange="performSearchGenerate()"><option value="all">All Types</option><option value="rb">RB</option><option value="arb">ARB</option><option value="lo">LO</option><option value="co">CO</option><option value="so">SO</option><option value="cd">CD</option><option value="eso">ESO</option><option value="other">Other</option></select>
+                        <button class="btn-30 btn-30-primary" onclick="performSearchGenerate()">Search</button>
+                        <button class="btn-30 btn-30-success" onclick="generateFromSearch()">Generate Selected</button>
+                        <button class="btn-30 btn-30-success" onclick="generateAllFromSearch()">Generate All</button>
+                        <button class="btn-30 btn-30-outline" onclick="clearSearchGenerate()">Clear</button>
+                    </div>
+                    <div style="margin-top:6px;font-size:10px;color:#777;font-family:'Courier New',monospace;"><span id="search-result-count">Found 0 records</span></div>
+                </div>
+                <div class="search-results" id="search-results-container">
+                    <div class="table-container" style="max-height:350px;">
+                        <table class="data-table" style="min-width:720px;">
+                            <thead><tr><th style="width:4%;"><input type="checkbox" id="chk-all-search" onchange="toggleAllSearch(this)" /></th><th style="width:11%;">Code</th><th style="width:11%;">DNo</th><th style="width:16%;">SoRb</th><th style="width:12%;">TagId</th><th style="width:10%;">Gwt</th><th style="width:10%;">Lwt</th><th style="width:9%;">Type</th><th style="width:10%;">Action</th></tr></thead>
+                            <tbody id="search-results-body"><tr><td colspan="9" class="empty-row">No records found.</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-panel" id="panel-labels">
+                <div class="page-header">
+                    <h1><i class="fa fa-tags"></i> Labels</h1>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('manual')">Goto Manual Entry</button>
+                        <div class="select-all-wrapper"><input type="checkbox" id="selectAllLabels" onchange="toggleAllLabels()"><label for="selectAllLabels">Select All</label></div>
+                        <div class="font-selector-wrapper"><label><i class="fa fa-font"></i> Font:</label>
+                            <select id="barcodeFontSelector" onchange="applyFontChange()">
+                                <option value="'TSC Sans Serif', 'Arial', 'Helvetica', sans-serif" selected>✦ TSC Sans Serif</option>
+                            </select>
+                        </div>
+                        <div class="font-selector-wrapper"><label><i class="fa fa-th"></i> Per row:</label>
+                            <select id="previewColsSelector" onchange="setPreviewCols(this.value)">
+                                <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option>
+                            </select>
+                        </div>
+                        <div class="font-selector-wrapper"><label><i class="fa fa-object-group"></i> Shape:</label>
+                            <select id="previewShapeSelector" onchange="setPreviewShape(this.value)">
+                                <option value="oval">Oval (pill)</option>
+                                <option value="rounded">Rounded rectangle</option>
+                                <option value="soft">Soft rounded</option>
+                                <option value="square">Square</option>
+                                <option value="ticket">Ticket (dashed)</option>
+                                <option value="octagon">Octagon</option>
+                                <option value="leaf" selected>Leaf</option>
+                                <option value="arch">Arch top</option>
+                                <option value="note">Note (dog-ear)</option>
+                                <option value="hex">Hexagon</option>
+                                <option value="shield">Shield</option>
+                                <option value="tab">Tab</option>
+                            </select>
+                        </div>
+                        <button class="btn-30 btn-30-primary" onclick="printSelectedLabels()">Print Selected</button>
+                        <button class="btn-30 btn-30-primary" onclick="printAllLabels()">Print All</button>
+                        <button class="btn-30 btn-30-outline" onclick="clearLabelsPreview()">Clear Preview</button>
+                    </div>
+                </div>
+                <div class="labels-toolbar-row">
+                <div class="label-stats-wrap" id="labelStatsWrap">
+                    <div class="stats-card"><div class="stats-icon" style="background:#2c6b9e;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="labelStatsRB">0</span><div class="stats-text">RB</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#1d7a4a;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="labelStatsARB">0</span><div class="stats-text">ARB</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#b85b1a;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="labelStatsLO">0</span><div class="stats-text">LO</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#7d3c8e;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="labelStatsCO">0</span><div class="stats-text">CO</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#e67e22;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="labelStatsSO">0</span><div class="stats-text">SO</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#c0392b;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="labelStatsCD">0</span><div class="stats-text">CD</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:#16a085;"><i class="fa fa-tag"></i></div><div class="stats-content"><span class="stats-number" id="labelStatsESO">0</span><div class="stats-text">ESO</div></div></div>
+                    <div class="stats-card"><div class="stats-icon" style="background:var(--gold);"><i class="fa fa-list"></i></div><div class="stats-content"><span class="stats-number" id="labelStatsTotal">0</span><div class="stats-text">Total</div></div></div>
+                </div>
+                <div class="type-filter-buttons">
+                    <span class="filter-label"><i class="fa fa-filter"></i> Filter:</span>
+                    <button class="btn-30-type rb active-filter" data-type="rb" onclick="filterLabelsByType('rb')">RB</button>
+                    <button class="btn-30-type arb" data-type="arb" onclick="filterLabelsByType('arb')">ARB</button>
+                    <button class="btn-30-type lo" data-type="lo" onclick="filterLabelsByType('lo')">LO</button>
+                    <button class="btn-30-type co" data-type="co" onclick="filterLabelsByType('co')">CO</button>
+                    <button class="btn-30-type so" data-type="so" onclick="filterLabelsByType('so')">SO</button>
+                    <button class="btn-30-type cd" data-type="cd" onclick="filterLabelsByType('cd')">CD</button>
+                    <button class="btn-30-type eso" data-type="eso" onclick="filterLabelsByType('eso')">ESO</button>
+                    <button class="btn-30-type grp-yellow" data-type="grp-yellow" onclick="filterLabelsByType('grp-yellow')" title="ARB + RB + LO together (Yellow barcode)">ARB+RB+LO</button>
+                    <button class="btn-30-type grp-green" data-type="grp-green" onclick="filterLabelsByType('grp-green')" title="CD + CO together (Green barcode)">CD+CO</button>
+                    <button class="btn-30-type" data-type="all" onclick="filterLabelsByType('all')" style="border-left:3px solid #888;">All</button>
+                    <button class="btn-30-type" data-type="print-rb" onclick="printByType('rb')" style="border-left:3px solid #2c6b9e;background:#e8f0fe;">▶ RB</button>
+                    <button class="btn-30-type" data-type="print-arb" onclick="printByType('arb')" style="border-left:3px solid #1d7a4a;background:#e8f5e9;">▶ ARB</button>
+                    <button class="btn-30-type" data-type="print-lo" onclick="printByType('lo')" style="border-left:3px solid #b85b1a;background:#fff3e0;">▶ LO</button>
+                    <button class="btn-30-type" data-type="print-co" onclick="printByType('co')" style="border-left:3px solid #7d3c8e;background:#f3e5f5;">▶ CO</button>
+                    <button class="btn-30-type" data-type="print-so" onclick="printByType('so')" style="border-left:3px solid #e67e22;background:#fef9e7;">▶ SO</button>
+                    <button class="btn-30-type" data-type="print-cd" onclick="printByType('cd')" style="border-left:3px solid #c0392b;background:#fdecea;">▶ CD</button>
+                    <button class="btn-30-type" data-type="print-eso" onclick="printByType('eso')" style="border-left:3px solid #16a085;background:#e6f7f4;">▶ ESO</button>
+                    <button class="btn-30-type" data-type="print-grp-yellow" onclick="printByType('grp-yellow')" title="Print ARB + RB + LO together as one print file" style="border-left:3px solid #f5c518;background:#fffde7;">▶ ARB+RB+LO</button>
+                    <button class="btn-30-type" data-type="print-grp-green" onclick="printByType('grp-green')" title="Print CD + CO together as one print file" style="border-left:3px solid #2e9e4f;background:#e8f5e9;">▶ CD+CO</button>
+                </div>
+                </div>
+                <div class="label-search-area">
+                    <i class="fa fa-search"></i>
+                    <input type="text" class="label-search-input" id="labelSearchInput" placeholder="Search by Code, DNo, SoRb, TagId, Gwt, Lwt..." oninput="filterLabels()">
+                    <button class="label-search-clear" onclick="document.getElementById('labelSearchInput').value='';filterLabels();">✕</button>
+                </div>
+                <div id="labels-container">
+                    <div style="grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:55vh;color:#999;">
+                        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px;">
+                            <span style="font-size:36px;line-height:1;">🙄</span>
+                            <span style="font-size:16px;font-weight:600;">No labels generated yet</span>
+                        </div>
+                        <div style="font-size:12px;font-family:'Courier New',monospace;">Add records manually or upload an Excel file first</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-panel" id="panel-history">
+                <div class="page-header">
+                    <h1><i class="fa fa-history"></i> Print History</h1>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('labels')">Goto Labels</button>
+                        <div class="select-all-wrapper"><input type="checkbox" id="selectAllHistory" onchange="toggleAllHistory()"><label for="selectAllHistory">Select All</label></div>
+                        <button class="btn-30 btn-30-primary" onclick="printHistorySelected()">Print Selected</button>
+                        <button class="btn-30 btn-30-primary" onclick="printHistoryAll()">Print All</button>
+                    </div>
+                </div>
+                <div class="stats-card" style="max-width:260px;margin-bottom:10px;"><div class="stats-icon" style="background:var(--gold);"><i class="fa fa-list"></i></div><div class="stats-content"><span class="stats-number" id="historyStatsTotal">0</span><div class="stats-text">Barcodes Printed</div></div></div>
+                <div class="history-filters">
+                    <div class="history-search-area">
+                        <i class="fa fa-search"></i>
+                        <input type="text" id="historySearchInput" placeholder="Search by Code, DNo, SoRb, TagId, Category, Gwt..." oninput="renderHistoryPanel()">
+                        <button class="history-search-clear" onclick="document.getElementById('historySearchInput').value='';renderHistoryPanel();">✕</button>
+                    </div>
+                    <select id="historyCategoryFilter" onchange="renderHistoryPanel()">
+                        <option value="all">All Categories</option>
+                        <option value="rb">RB</option><option value="arb">ARB</option><option value="lo">LO</option>
+                        <option value="co">CO</option><option value="so">SO</option><option value="cd">CD</option>
+                        <option value="eso">ESO</option><option value="bg">BG</option><option value="ch">CH</option>
+                        <option value="pn">PN</option><option value="er">ER</option><option value="other">Other</option>
+                    </select>
+                    <label style="font-size:11px;color:#555;display:flex;align-items:center;gap:4px;">From <input type="date" id="historyFromDate" onchange="renderHistoryPanel()"></label>
+                    <label style="font-size:11px;color:#555;display:flex;align-items:center;gap:4px;">To <input type="date" id="historyToDate" onchange="renderHistoryPanel()"></label>
+                    <button class="btn-30 btn-30-outline btn-30-sm" onclick="document.getElementById('historyFromDate').value='';document.getElementById('historyToDate').value='';renderHistoryPanel();">Clear Dates</button>
+                </div>
+                <div class="history-content-grid">
+                    <div class="table-container">
+                        <table class="data-table" id="historyTable">
+                            <thead><tr><th></th><th>Code</th><th>DNo</th><th>SoRb</th><th>TagId</th><th>Gwt</th><th>Lwt</th><th>Category</th><th>Printed On</th><th>Action</th></tr></thead>
+                            <tbody id="historyTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="history-chart-card">
+                        <h3><i class="fa fa-pie-chart"></i> Weight by Product/Category</h3>
+                        <canvas id="historyPieChart" width="260" height="220"></canvas>
+                        <div id="historyChartEmpty" class="history-empty-chart" style="display:none;">No print history yet.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-panel view-30" id="panel-mts-manual">
+                <div class="page-header">
+                    <h1><i class="fa fa-address-card-o"></i> Generate for Manual Records</h1>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('manual')">Goto Manual Entry</button>
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('mts-barcode')">Goto Barcode Printing</button>
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('labels')">Goto Labels</button>
+                    </div>
+                </div>
+                <div id="mtsStep1Wrap" style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;">
+                <div class="form-card" style="flex:1 1 0;min-width:0;">
+                    <div class="form-title"><i class="fa fa-paste"></i> Step 1 — Paste Raw Data</div>
+                    <label id="mtsMixToggleRow" style="display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12px;font-weight:700;cursor:pointer;color:#8e44ad;"><input type="checkbox" id="mtsMixEnable" onchange="mtsMixToggle(this.checked)" style="width:16px;height:16px;cursor:pointer;" /> Enable Mix Ornaments <span style="font-weight:400;color:#777;">(paste MIX ORNAMENTS rows on the right side)</span></label>
+                    <div style="font-size:11px;color:#777;margin-bottom:6px;">Paste rows (S.No, OrderNo, GC, Design, Product, Code, SoRb, Gwt, Lwt — tab separated). <b>MIX ORNAMENTS rows are not allowed here.</b></div>
+                    <textarea id="mtsManualRaw" rows="8" style="width:100%;font-family:'Courier New',monospace;font-size:11px;padding:8px;border:1px solid #ddd;border-radius:4px;" placeholder="Paste data here..."></textarea>
+                    <div class="form-actions" style="margin-top:8px;">
+                        <button class="btn-30 btn-30-primary" id="mtsParseBtn" onclick="mtsManualParse('left')" title="Parse the left side rows">Parse Data</button>
+                        <button class="btn-30 btn-30-outline" onclick="mtsManualReset()">Reset</button>
+                        <button class="btn-30 btn-30-outline" onclick="loadMtsManualSample()">Load Sample Data</button>
+                    </div>
+                    <div class="mts-page-note" id="mtsPageNote" style="display:none;">
+                        <div class="mts-page-note-head"><span><i class="fa fa-list-alt"></i> Change Summary</span><button type="button" onclick="mtsClearPageNote()">Clear</button></div>
+                        <div id="mtsPageNoteBody"></div>
+                    </div>
+                </div>
+                <div class="form-card" id="mtsMixCard" style="display:none;flex:1 1 0;min-width:0;border-top:3px solid #8e44ad;">
+                    <div class="form-title" style="color:#8e44ad;"><i class="fa fa-diamond"></i> Mix Ornaments — Paste Raw Data</div>
+                    <div style="font-size:11px;color:#777;margin-bottom:6px;">Paste only <b>MIX ORNAMENTS</b> rows (1 to 10). Same columns as the left side. Tag IDs come from the same Tag ID Excel (you choose which product's Tag IDs to use).</div>
+                    <textarea id="mtsMixRaw" rows="8" style="width:100%;font-family:'Courier New',monospace;font-size:11px;padding:8px;border:1px solid #ddd;border-radius:4px;" placeholder="Paste MIX ORNAMENTS rows here..."></textarea>
+                    <div class="form-actions" style="margin-top:8px;">
+                        <button class="btn-30 btn-30-primary" id="mtsMixParseBtn" onclick="mtsManualParse('mix')" title="Parse the Mix Ornaments rows">Parse Data</button>
+                        <button class="btn-30 btn-30-outline" onclick="mtsMixClear()">Clear Mix</button>
+                    </div>
+                </div>
+                </div>
+                <div id="mtsManualTagIdSection" style="display:none;">
+                    <div class="form-card">
+                        <div class="form-title"><i class="fa fa-tags"></i> Step 2 — Tag IDs from Excel</div>
+                        <div class="mts-drop" id="mtsTagDrop" title="Drag &amp; drop the Tag ID Excel here, or click to browse"><i class="fa fa-cloud-upload"></i><b>Drag &amp; drop Tag ID Excel here</b> or click to browse<small>.xlsx / .xls — PRODUCT NAME / TAG ID columns</small></div>
+                        <div class="form-actions" style="margin-bottom:8px;">
+                            <button class="btn-30 btn-30-primary" onclick="document.getElementById('mtsTagExcelFile').click()" title="Upload the Tag ID Excel template (PRODUCT NAME / TAG ID columns)">Upload Tag ID Excel</button>
+                            <input type="file" id="mtsTagExcelFile" accept=".xlsx,.xls" style="display:none" onchange="mtsTagExcelUpload(this)" />
+                            <button class="btn-30 btn-30-outline" onclick="mtsDownloadTagTemplate()" title="Download the blank Tag ID Excel template">Download Excel Template</button>
+                            <button class="btn-30 btn-30-outline" onclick="mtsDownloadBalanceTagId()" title="Download the unused Tag IDs as Excel for next time">Download Balance TagID</button>
+                            <button class="btn-30 btn-30-primary" onclick="mtsCheckTagIdLeft()" title="Show how many Tag IDs are left, product wise (nothing is changed)">Check Tag ID</button>
+                        </div>
+                        <div id="mtsTagExcelInfo" style="font-size:11px;color:#777;margin-bottom:8px;display:none;"></div>
+                        <div id="mtsManualTagIdBoxes"></div>
+                        <div class="form-actions" style="margin-top:8px;">
+                            <button class="btn-30 btn-30-primary" id="mtsConfirmBtn" onclick="mtsConfirmTags()" title="Check every product box has the right number of Tag IDs">Confirm</button>
+                            <button class="btn-30 btn-30-success" id="mtsGenerateBtn" onclick="mtsApplyTagsGuard()" disabled style="opacity:.5;cursor:not-allowed;" title="Click Confirm first">Generate</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="mtsManualOutputSection" style="display:none;">
+                    <div class="form-card">
+                        <div class="form-title"><i class="fa fa-table"></i> Step 3 — Records</div>
+                        <div class="form-actions" style="margin-bottom:8px;">
+                            <button class="btn-30 btn-30-outline btn-30-sm" onclick="mtsCopyTable('mtsManualOutputRows')">Copy for Excel</button>
+                            <button class="btn-30 btn-30-outline btn-30-sm" onclick="mtsDownloadXls('mtsManualOutputRows','Manual_Records')">Download Excel</button>
+                            <button class="btn-30 btn-30-outline btn-30-sm" onclick="mtsDownloadTsv('mtsManualOutputRows','Manual_Records')">Download TSV</button>
+                            <a class="btn-30 btn-30-primary btn-30-sm" href="https://huid.manakonline.in/MANAK/eBISLogin" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Go to Make Request</a>
+                            <button class="btn-30 btn-30-outline btn-30-sm" onclick="mtsDownloadBalanceTagId()" title="Unused Tag IDs from the uploaded Excel">Download Balance TagID</button>
+                        </div>
+                        <div class="mts-record-box">
+                            <div class="mts-record-box-title"><i class="fa fa-database"></i> Records</div>
+                            <div class="table-container">
+                                <table class="data-table" id="mtsManualOutputTable">
+                                    <thead><tr><th>GC</th><th>PRODUCT</th><th>CODE</th><th>DESIGN</th><th>SoRb</th><th>TagId</th><th>Gwt</th><th>Lwt</th></tr></thead>
+                                    <tbody id="mtsManualOutputBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-card">
+                        <div class="form-title"><i class="fa fa-list-alt"></i> Summary</div>
+                        <div class="field-row"><div class="field"><label>REQ NO</label><input type="text" id="mtsReqNo" placeholder="e.g. 12345" oninput="mtsManualRenderSummary()" /></div></div>
+                        <div class="table-container">
+                            <table class="data-table" id="mtsSummaryTable" style="border:1px solid #333;">
+                                <caption id="mtsSummaryCaption" style="caption-side:top;text-align:left;font-weight:600;font-size:12px;padding:6px 0;"></caption>
+                                <thead><tr><th style="border:1px solid #333;">S.NO</th><th style="border:1px solid #333;">Product</th><th style="border:1px solid #333;">Code</th><th style="border:1px solid #333;">Qty</th><th style="border:1px solid #333;">Weight</th></tr></thead>
+                                <tbody id="mtsSummaryBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="form-actions" style="margin-top:8px;">
+                            <button class="btn-30 btn-30-outline btn-30-sm" onclick="mtsCopyTable('mtsSummaryRows')">Copy to Excel</button>
+                            <button class="btn-30 btn-30-outline btn-30-sm" onclick="mtsDownloadCsv('mtsSummaryRows','Summary')">Download CSV</button>
+                        </div>
+                        <div class="form-actions" style="margin-top:12px;">
+                            <button class="btn-30 btn-30-primary" onclick="switchTab('mts-barcode')">Go to Barcode Printing</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-panel view-30" id="panel-mts-barcode">
+                <div class="page-header">
+                    <h1><i class="fa fa-barcode"></i> Generate for Barcode Printing</h1>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('mts-manual')">Back</button>
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('labels')">Goto Labels</button>
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('mts-upload')">Go To Malabar Uploading</button>
+                    </div>
+                </div>
+                <div style="font-size:11px;color:#777;margin-bottom:8px;">Uses data &amp; Tag IDs from <b>Manual Records</b>.</div>
+                <div id="mtsBarcodeEmpty" style="display:none;padding:20px;text-align:center;color:#999;">No Manual Records output found yet.</div>
+                <div id="mtsBarcodeContent" style="display:none;">
+                    <div class="form-card">
+                        <div class="form-actions" style="margin-bottom:8px;">
+                            <button class="btn-30 btn-30-outline btn-30-sm" onclick="mtsCopyTable('mtsBarcodeRows')">Copy</button>
+                            <button class="btn-30 btn-30-outline btn-30-sm" onclick="mtsDownloadXls('mtsBarcodeRows','Barcode_Printing')">Excel</button>
+                            <button class="btn-30 btn-30-outline btn-30-sm" onclick="mtsDownloadTsv('mtsBarcodeRows','Barcode_Printing')">TSV</button>
+                            <button class="btn-30 btn-30-primary btn-30-sm" onclick="mtsGenerateBarcodeLabels()">Generate Labels</button>
+                        </div>
+                        <div class="mts-record-box">
+                            <div class="mts-record-box-title"><i class="fa fa-barcode"></i> Barcode Records</div>
+                            <div class="table-container">
+                                <table class="data-table" id="mtsBarcodeTable">
+                                    <thead><tr><th>Code</th><th>DNo</th><th>SoRb</th><th>TagId</th><th>Gwt</th><th>Lwt</th></tr></thead>
+                                    <tbody id="mtsBarcodeBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-panel view-30" id="panel-mts-upload">
+                <div class="page-header">
+                    <h1><i class="fa fa-cloud-upload"></i> Generate for Malabar Uploading</h1>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('mts-barcode')">Back</button>
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" onclick="switchTab('labels')">Goto Labels</button>
+                        <button class="btn-30 btn-30-nav-magenta btn-30-sm" id="mtsGenerateRequestsBtn" onclick="goToGenerateRequests()" title="Opens the MANAK eBIS login page in Google Chrome">Go To Generate Requests</button>
+                    </div>
+                </div>
+                <div id="mtsUploadEmpty" style="display:none;padding:20px;text-align:center;color:#999;">No Manual Records output found yet.</div>
+                <div id="mtsUploadContent" style="display:none;">
+                    <div class="form-card">
+                        <div class="form-actions" style="margin-bottom:8px;">
+                            <button class="btn-30 btn-30-outline btn-30-sm" onclick="mtsCopyTable('mtsUploadRows')">Copy</button>
+                            <button class="btn-30 btn-30-outline btn-30-sm" onclick="mtsDownloadXls('mtsUploadRows','Malabar_Upload')">Excel</button>
+                            <button class="btn-30 btn-30-outline btn-30-sm" onclick="mtsDownloadTsv('mtsUploadRows','Malabar_Upload')">TSV</button>
+                        </div>
+                        <div class="mts-record-box">
+                            <div class="mts-record-box-title"><i class="fa fa-cloud-upload"></i> Upload Records</div>
+                            <div class="table-container">
+                                <table class="data-table" id="mtsUploadTable">
+                                    <thead><tr><th>Item Category *</th><th>Quantity*</th><th>Item Category Weight  (Gms)*</th><th>Declared Purity *</th><th>Tag Id*</th></tr></thead>
+                                    <tbody id="mtsUploadBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="backToTop" class="back-to-top"><i class="fa fa-chevron-up"></i></div>
+
+    <div id="detailModal" class="detail-overlay">
+        <div class="detail-card">
+            <div class="detail-header"><h3 id="modalTitle"><i class="fa fa-info-circle"></i> Details</h3><button class="detail-close" id="closeModalBtn">&times;</button></div>
+            <div class="detail-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="bellModal" class="detail-overlay bell-modal">
+        <div class="detail-card">
+            <div class="detail-header"><h3><i class="fa fa-bell-o"></i> Pending Barcodes</h3><button class="detail-close" id="closeBellModalBtn">&times;</button></div>
+            <div class="detail-body" id="bellModalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/02-login.js"></script>
+    <script src="js/22-tab-hash.js"></script>
+    <script src="js/24-password-management.js"></script>
+    <script src="js/25-password-ui.js"></script>
+    <script src="js/03-main.js"></script>
+
+<div class="print-confirm-overlay" id="printConfirmOverlay">
+        <div class="print-confirm-box">
+            <div class="print-confirm-swatch" id="printConfirmSwatch"></div>
+            <div class="print-confirm-msg" id="printConfirmMsg"></div>
+            <div class="print-confirm-sub" id="printConfirmSub"></div>
+            <div class="print-confirm-actions">
+                <button class="btn-30 btn-30-outline" onclick="cancelPrintConfirm()">Cancel</button>
+                <button class="btn-30 btn-30-primary" id="printConfirmOk" onclick="confirmPrintConfirm()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    
+
+    
+
+    
+    <script src="js/04-inline.js"></script>
+    <script src="js/05-inline.js"></script>
+    <script src="js/06-inline.js"></script>
+    <script src="js/07-inline.js"></script>
+    <script src="js/08-inline.js"></script>
+    <script src="js/09-hm-app.js"></script>
+
+    <script src="js/10-mts-summary-copy.js"></script>
+    <script src="js/11-inline.js"></script>
+    <script src="js/12-inline.js"></script>
+
+
+    <script src="js/13-inline.js"></script>
+
+    <script src="js/14-inline.js"></script>
+    <script src="js/15-inline.js"></script>
+    <link rel="stylesheet" href="css/09-login-smaller.css">
+    <link rel="stylesheet" href="css/10-toast-top-bar.css">
+    <script src="js/16-toast-top-bar.js"></script>
+    <script src="js/17-sb-neon-clock.js"></script>
+    <link rel="stylesheet" href="css/11-sb-settings.css">
+    <script src="js/18-sb-settings.js"></script>
+    <link rel="stylesheet" href="css/12-sb-ring-clock.css">
+    <script src="js/19-sb-ring-clock.js"></script>
+    <link rel="stylesheet" href="css/13-login-ring-follows-theme.css">
+    <link rel="stylesheet" href="css/14-drawn-hamburger.css">
+    <script src="js/20-drawn-hamburger.js"></script>
+    <link rel="stylesheet" href="css/15-hide-topbar-time.css">
+    <link rel="stylesheet" href="css/16-more-login-flowers.css">
+    <link rel="stylesheet" href="css/23-sb-credit.css">
+    <link rel="stylesheet" href="css/24-password-ui.css">
+    <script src="js/21-more-login-flowers.js"></script>
+</body>
+</html>
+
+[build]
+  publish = "."
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# keep server-only files out of the public website
+[[redirects]]
+  from = "/database/*"
+  to = "/not-found"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/lib/*"
+  to = "/not-found"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/not-found"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/NETLIFY-SETUP.txt"
+  to = "/not-found"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/supabase/*"
+  to = "/not-found"
+  status = 404
+  force = true
+
+NETLIFY SETUP (login and passwords on Netlify)
+==============================================
+
+Files that do the work
+- netlify.toml                      : tells Netlify where the functions are
+- netlify/functions/auth.mjs        : the server endpoint /.netlify/functions/auth
+- netlify/lib/auth-core.mjs         : login, change password, admin reset, admin add user
+- Users and password hashes are stored in Netlify Blobs (store "malabar-auth").
+  No passwords are stored in the browser files.
+
+IMPORTANT: deploy with Git or the Netlify CLI, NOT the plain folder drop.
+Functions and Blobs are not deployed by dragging a folder onto app.netlify.com/drop.
+  Option A (recommended): put this folder in a GitHub repo, then in Netlify:
+                          Add new site > Import an existing project.
+  Option B: install the Netlify CLI (npm i -g netlify-cli), then in this folder run:
+            netlify login
+            netlify deploy --prod
+
+First login
+- On the first request the server creates all 17 users with their starting passwords:
+  5116 -> 9677, every other user -> their User ID (e.g. 3984 / 3984).
+- Log in as 5116 / 9677 and change it straight away (Password button > Change Password).
+- Everyone else: Password button > Change Password (old password needed).
+
+Administrator (5116) only
+- Reset User Password: set a new password for any user, no old password needed.
+- Add a new user: User ID, name, initial password (min 6). Login works immediately.
+- Forgot Password by email is not available (no mail service set up). Use Reset User Password.
+
+Notes
+- Login sessions last 12 hours (token kept in the browser).
+- Logout works the same way as before.
+- Do not put passwords in any file.
+
+Saved app data (per user, on the server)
+- Print history, preview settings, font and custom preset are saved to Netlify Blobs
+  (store "malabar-auth", key "data:<User ID>") and restored on the next login.
+- Manual Entry and Excel upload data are NOT saved yet (they are not stored in the browser).
+- A new browser: after the first login, refresh the page once to load the saved data.
+
+{
+  "name": "malabar-app",
+  "private": true,
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}
+
+{
+  "name": "malabar-app",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "malabar-app",
+      "dependencies": {
+        "@neondatabase/serverless": "^1.0.0"
+      }
+    },
+    "node_modules/@neondatabase/serverless": {
+      "version": "1.2.2",
+      "resolved": "https://registry.npmjs.org/@neondatabase/serverless/-/serverless-1.2.2.tgz",
+      "integrity": "sha512-Zkq+/V9o34IKntqe8c0JMjxQ+MLF/t695x4IXHMKchHk/rn8rqpC1oZ3qouh1UFMDr/nRlrCtSlcsaxTmeclJg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=19.0.0"
+      }
+    }
+  }
+}
