@@ -1,0 +1,3 @@
+/* hide the Request No and Declared Purity inputs in Hm Records (the fields stay in the page, so the functions still work) */
+#hmReqNo, #hmPurity { display: none !important; }
+div.field:has(> #hmReqNo), div.field:has(> #hmPurity) { display: none !important; }

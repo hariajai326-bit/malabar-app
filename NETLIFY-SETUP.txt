@@ -1,0 +1,39 @@
+NETLIFY SETUP (login and passwords on Netlify)
+==============================================
+
+Files that do the work
+- netlify.toml                      : tells Netlify where the functions are
+- netlify/functions/auth.mjs        : the server endpoint /.netlify/functions/auth
+- netlify/lib/auth-core.mjs         : login, change password, admin reset, admin add user
+- Users and password hashes are stored in Netlify Blobs (store "malabar-auth").
+  No passwords are stored in the browser files.
+
+IMPORTANT: deploy with Git or the Netlify CLI, NOT the plain folder drop.
+Functions and Blobs are not deployed by dragging a folder onto app.netlify.com/drop.
+  Option A (recommended): put this folder in a GitHub repo, then in Netlify:
+                          Add new site > Import an existing project.
+  Option B: install the Netlify CLI (npm i -g netlify-cli), then in this folder run:
+            netlify login
+            netlify deploy --prod
+
+First login
+- On the first request the server creates all 17 users with their starting passwords:
+  5116 -> 9677, every other user -> their User ID (e.g. 3984 / 3984).
+- Log in as 5116 / 9677 and change it straight away (Password button > Change Password).
+- Everyone else: Password button > Change Password (old password needed).
+
+Administrator (5116) only
+- Reset User Password: set a new password for any user, no old password needed.
+- Add a new user: User ID, name, initial password (min 6). Login works immediately.
+- Forgot Password by email is not available (no mail service set up). Use Reset User Password.
+
+Notes
+- Login sessions last 12 hours (token kept in the browser).
+- Logout works the same way as before.
+- Do not put passwords in any file.
+
+Saved app data (per user, on the server)
+- Print history, preview settings, font and custom preset are saved to Netlify Blobs
+  (store "malabar-auth", key "data:<User ID>") and restored on the next login.
+- Manual Entry and Excel upload data are NOT saved yet (they are not stored in the browser).
+- A new browser: after the first login, refresh the page once to load the saved data.

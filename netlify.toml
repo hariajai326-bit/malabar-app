@@ -1,0 +1,38 @@
+[build]
+  publish = "."
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# keep server-only files out of the public website
+[[redirects]]
+  from = "/database/*"
+  to = "/not-found"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/lib/*"
+  to = "/not-found"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/not-found"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/NETLIFY-SETUP.txt"
+  to = "/not-found"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/supabase/*"
+  to = "/not-found"
+  status = 404
+  force = true

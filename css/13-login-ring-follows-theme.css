@@ -1,0 +1,11 @@
+/* login container takes its colours from the Settings colour */
+@media screen {
+  #loginOverlay { --lg-light: color-mix(in srgb, var(--gold) 55%, #fff); }
+  #loginOverlay .lr-container { background: color-mix(in srgb, var(--gold) 14%, #06000e) !important; box-shadow: 0 0 60px rgba(var(--gold-rgb), .4) !important; }
+  #loginOverlay .lr-container::before, #loginOverlay .lr-container::after { background: conic-gradient(from 210deg, var(--lg-light), var(--gold) 25%, var(--gold-dark) 50%, var(--gold) 65%, var(--lg-light) 82%, var(--lg-light)); }
+  #loginOverlay .lr-container::after { filter: drop-shadow(0 0 6px var(--lg-light)) drop-shadow(0 0 14px var(--gold)); }
+  #loginOverlay .lr-container .lr-title { text-shadow: 0 0 12px var(--gold); }
+  #loginOverlay .lr-container .ff-field { border-color: color-mix(in srgb, var(--lg-light) 60%, transparent) !important; }
+  #loginOverlay .lr-container .ff-field:focus-within, #loginOverlay .lr-container .ff-field.lit { border-color: var(--lg-light) !important; box-shadow: 0 0 10px var(--gold) !important; }
+  #loginOverlay .lr-container .ff-send { background: linear-gradient(90deg, var(--gold), var(--gold-dark)) !important; box-shadow: 0 0 0 1px color-mix(in srgb, var(--lg-light) 70%, transparent), 0 0 16px rgba(var(--gold-rgb), .7) !important; }
+}

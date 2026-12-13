@@ -1,0 +1,2 @@
+/* top bar time (and the divider beside it) hidden; its code stays in place */
+@media screen { #liveClockWrap, .main-header .topbar-divider { display: none !important; } }
