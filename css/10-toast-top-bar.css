@@ -1,0 +1,30 @@
+/* all toast messages: full-width bar on the top edge, whole message visible */
+.dyn-island.toasting { top: 0 !important; bottom: auto !important; left: 0 !important; right: 0 !important; transform: none !important; width: 100% !important; max-width: 100% !important; min-height: 40px; border-radius: 0 !important; justify-content: center !important; align-items: center !important; background: #2980d0 !important; box-shadow: 0 2px 8px rgba(0,0,0,.25) !important; animation: ttbIn .3s ease !important; z-index: 100000 !important; }
+.dyn-island.toasting.toast-success { background: #5fbf6e !important; }
+.dyn-island.toasting.toast-error { background: #d9453a !important; }
+.dyn-island.toasting.toast-gold { background: #f7b928 !important; }
+.dyn-island.toasting.toast-info { background: #2980d0 !important; }
+.dyn-island.toasting .island-toast { position: static !important; width: 100% !important; max-width: 100% !important; height: auto !important; padding: 9px 16px !important; box-sizing: border-box; display: flex !important; justify-content: center; align-items: center; text-align: center; }
+.dyn-island.toasting .island-toast-msg { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; font-size: 13px !important; font-weight: 600; text-align: center; max-height: 80vh; overflow-y: auto !important; }
+
+/* neon clock in the sidebar (follows the theme colour) */
+.main-sidebar .sb-neon-clock { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.sb-neon-clock .snc-analog { width: 132px; height: 132px; overflow: visible; filter: drop-shadow(0 0 7px var(--gold)) drop-shadow(0 0 16px rgba(var(--gold-rgb), .55)); }
+.snc-dial { fill: #0b0610; }
+.snc-ring { fill: none; stroke: var(--gold); stroke-width: 3; }
+.snc-ring2 { fill: none; stroke: var(--gold); stroke-width: 2; opacity: .9; }
+.snc-ring3 { fill: none; stroke: var(--gold); stroke-width: 1.2; opacity: .6; }
+.snc-ticks line { stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; }
+.snc-nums text { fill: #fff; font: 700 9px 'Poppins', 'Source Sans Pro', sans-serif; }
+.snc-hand { stroke: #fff; stroke-linecap: round; }
+.snc-h { stroke-width: 3.2; } .snc-m { stroke-width: 2.2; } .snc-s { stroke: var(--gold); stroke-width: 1.2; }
+.snc-pin { fill: var(--gold); stroke: #fff; stroke-width: 1; }
+.snc-digital { display: none; }
+body.sidebar-collapse .main-sidebar .snc-analog { display: none; }
+body.sidebar-collapse .main-sidebar .snc-digital { display: flex; flex-direction: column; align-items: center; gap: 2px; font: 700 15px/1.1 'Courier New', monospace; color: var(--gold); text-shadow: 0 0 6px var(--gold), 0 0 14px rgba(var(--gold-rgb), .7); }
+body.sidebar-collapse .main-sidebar .snc-digital span:last-child { font-size: 10px; letter-spacing: .5px; }
+@media (max-height: 640px) { body:not(.sidebar-collapse) .main-sidebar .sb-neon-clock { display: none; } }
+.island-bubble { display: none !important; }
+/* party popper confetti removed */
+body > canvas[style*="2147483000"] { display: none !important; }
+@keyframes ttbIn { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: translateY(0); } }

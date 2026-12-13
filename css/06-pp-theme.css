@@ -1,0 +1,28 @@
+@media screen {
+  :root { --pp-ink: var(--ink, #2b2330); --pp-line: var(--border, #DFDBEF); }
+  /* Input fields: gold corner brackets draw in when the field is focused */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]):not([type="color"]):focus,
+  textarea:focus, select:focus {
+    outline: none;
+    background-image:
+      linear-gradient(var(--gold, #C2266E), var(--gold, #C2266E)), linear-gradient(var(--gold, #C2266E), var(--gold, #C2266E)),
+      linear-gradient(var(--gold, #C2266E), var(--gold, #C2266E)), linear-gradient(var(--gold, #C2266E), var(--gold, #C2266E)),
+      linear-gradient(var(--gold, #C2266E), var(--gold, #C2266E)), linear-gradient(var(--gold, #C2266E), var(--gold, #C2266E)),
+      linear-gradient(var(--gold, #C2266E), var(--gold, #C2266E)), linear-gradient(var(--gold, #C2266E), var(--gold, #C2266E));
+    background-repeat: no-repeat;
+    background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+    background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold, #C2266E) 16%, transparent);
+    animation: ppCorner .4s cubic-bezier(.2,.9,.3,1) both;
+  }
+  @keyframes ppCorner {
+    from { background-size: 0 2px, 2px 0, 0 2px, 2px 0, 0 2px, 2px 0, 0 2px, 2px 0; }
+    to   { background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px; }
+  }
+
+  /* Merge Products button on Hm Records (static) */
+  .hmm-open-row { display: flex; justify-content: flex-end; margin: 0 0 10px; }
+  .hmm-open { border: 0; cursor: pointer; padding: 9px 18px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 13px;
+    letter-spacing: .03em; background: linear-gradient(135deg, var(--gold, #C2266E), var(--gold-dark, #8C1B50)); }
+  @media (prefers-reduced-motion: reduce) { input:focus { animation: none !important; } }
+}

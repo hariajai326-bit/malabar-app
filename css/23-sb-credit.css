@@ -1,0 +1,19 @@
+/* credit line: fixed at the bottom-centre of the whole app window (not inside the sidebar) */
+.sb-credit {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    box-sizing: border-box;
+    padding: 4px 12px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 300;
+    line-height: 1.4;
+    letter-spacing: 0.3px;
+    color: #FF3B3B;
+    background: transparent;
+    pointer-events: none;
+    z-index: 900;
+}
+.sb-credit .sb-credit-name { color: #4DA3FF; font-weight: 500; }
